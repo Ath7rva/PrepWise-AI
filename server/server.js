@@ -1,41 +1,19 @@
-require("dotenv").config();
-const historyRoutes = require("./routes/historyRoutes");
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const authRoutes = require("./routes/authRoutes");
-const aiRoutes = require("./routes/aiRoutes");
-const evaluationRoutes = require("./routes/evaluationRoutes");
-const analyticsRoutes = require("./routes/analyticsRoutes");
-const roadmapRoutes = require("./routes/roadmapRoutes");
+require("dotenv").config({ quiet: true });
 
+const missing = ["MONGO_URI", "JWT_SECRET", "OPENROUTER_API_KEY"].filter((key) => !process.env[key]);
+if (missing.length) console.error(`Missing environment variables: ${missing.join(", ")}`);
 
-const app = express();
+const app = require("./app");
+const { connect } = require("./config/db");
 
-// Middleware
-app.use(cors());
-app.use(express.json({ limit: "10mb" }));
-app.use("/api/auth", authRoutes);
-app.use("/api/ai", aiRoutes);
-app.use("/api/evaluation", evaluationRoutes);
-app.use("/api/history", historyRoutes);
-app.use("/api/analytics", analyticsRoutes);
-app.use("/api/roadmap", roadmapRoutes);
+// Render and local development run this file. Vercel imports the exported app instead.
+if (require.main === module) {
+  const port = process.env.PORT || 5000;
+  app.listen(port, () => console.log(`PrepWise API on port ${port}`));
+  connect().then(
+    () => console.log("MongoDB connected"),
+    (error) => console.error("MongoDB is not reachable yet:", error.name)
+  );
+}
 
-// MongoDB Connection
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
-
-// Test Route
-app.get("/", (req, res) => {
-  res.send("API Running Successfully");
-});
-
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
+module.exports = app;
