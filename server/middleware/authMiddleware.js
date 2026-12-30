@@ -1,38 +1,22 @@
- 
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
+/** Load the signed in user. A deleted or expired demo account stops working at once. */
 const protect = async (req, res, next) => {
-  let token;
+  const [scheme, token] = (req.headers.authorization || "").split(" ");
+  if (scheme !== "Bearer" || !token) return res.status(401).json({ message: "Please sign in." });
 
-  // Check token exists
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith("Bearer")
-  ) {
-    try {
-      // Get token from header
-      token = req.headers.authorization.split(" ")[1];
-
-      // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-      // Save user id in request
-      req.user = decoded.id;
-
-      next();
-    } catch (error) {
-      return res.status(401).json({
-        message: "Not authorized, token failed",
-      });
-    }
+  let id;
+  try {
+    ({ id } = jwt.verify(token, process.env.JWT_SECRET));
+  } catch {
+    return res.status(401).json({ message: "Your session has expired. Please sign in again." });
   }
 
-  if (!token) {
-    return res.status(401).json({
-      message: "Not authorized, no token",
-    });
-  }
+  const user = await User.findById(id).select("name email isDemo expiresAt");
+  if (!user) return res.status(401).json({ message: "This account no longer exists." });
+  req.user = user;
+  next();
 };
 
 module.exports = { protect };
- 
