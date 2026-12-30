@@ -65,11 +65,22 @@ test("login rejects query operators and bad input", async () => {
 
 test("each demo visitor gets a private workspace that expires", async () => {
   const [first, second] = [await openDemo(), await openDemo()];
+  assert.equal((await request(app).get("/api/sessions").set(as(first)).expect(200)).body.sessions.length, 0);
+  await request(app).post("/api/sessions/samples").set(as(first)).expect(201);
+  await request(app).post("/api/sessions/samples").set(as(first)).expect(201);
   const { body } = await request(app).get("/api/sessions").set(as(first)).expect(200);
   assert.equal(body.sessions.length, 3);
   assert.ok(body.sessions.every((item) => item.isSample));
   await request(app).get(`/api/sessions/${body.sessions[0]._id}`).set(as(second)).expect(404);
   assert.ok((await Session.findById(body.sessions[0]._id)).expiresAt > new Date());
+  await request(app).delete("/api/sessions/samples").set(as(first)).expect(204);
+  const { body: summary } = await request(app).get("/api/sessions/summary").set(as(first)).expect(200);
+  assert.equal(summary.total, 0);
+});
+
+test("sample reports are refused outside the demo", async () => {
+  const { body } = await request(app).post("/api/auth/register").send({ name: "Ravi", email: "ravi@example.com", password: "long-enough" }).expect(201);
+  await request(app).post("/api/sessions/samples").set(as(body.token)).expect(403);
 });
 
 test("every private route needs a token", async () => {
@@ -121,7 +132,7 @@ test("an AI provider outage returns 503 and saves nothing", async () => {
     role: "Developer", answers: [{ question: "What is a closure?", answer: "Scope." }],
   }).expect(503);
   const { body } = await request(app).get("/api/sessions").set(as(token));
-  assert.equal(body.sessions.length, 3);
+  assert.equal(body.sessions.length, 0);
 });
 
 test("deleting the account removes the sessions and ends the login", async () => {

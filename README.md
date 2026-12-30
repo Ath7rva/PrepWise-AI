@@ -14,7 +14,7 @@ AI Interview Platform: a mock interview preparation system that generates role s
 * Targeted practice for the weakest skill
 * Optional proctored mode with a local camera preview and tab switch tracking
 * PDF report export
-* Email accounts and a demo workspace
+* Email accounts and a demo workspace with optional sample data
 * Light and dark themes
 
 ## Tech stack
@@ -62,6 +62,7 @@ server/models           User and Session schemas
 | GET | `/api/sessions` | List reports |
 | GET | `/api/sessions/summary` | Dashboard statistics |
 | GET | `/api/sessions/:id` | Read one report |
+| POST, DELETE | `/api/sessions/samples` | Add or remove sample data in the demo |
 | DELETE | `/api/sessions/:id` | Delete a report |
 | GET | `/health` | API and database status |
 

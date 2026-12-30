@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Session = require("../models/Session");
+const { loadSamples, removeSamples } = require("../services/demo");
 const { average, skillAverages, weakestSkill } = require("../services/scoring");
 
 // Internal and sensitive fields are excluded from responses.
@@ -48,4 +49,15 @@ const summary = async (req, res) => {
   });
 };
 
-module.exports = { list, read, remove, summary };
+const addSamples = async (req, res) => {
+  if (!req.user.isDemo) return res.status(403).json({ message: "Sample reports are only available in the demo." });
+  await loadSamples(req.user);
+  res.status(201).end();
+};
+
+const clearSamples = async (req, res) => {
+  await removeSamples(req.user);
+  res.status(204).end();
+};
+
+module.exports = { addSamples, clearSamples, list, read, remove, summary };

@@ -62,6 +62,8 @@ export const deleteAccount = () => data(api.delete("/auth/me"));
 export const fetchSummary = () => data(api.get("/sessions/summary"));
 export const fetchSessions = () => data(api.get("/sessions"));
 export const fetchSession = (id) => data(api.get(`/sessions/${id}`));
+export const loadSamples = () => data(api.post("/sessions/samples"));
+export const clearSamples = () => data(api.delete("/sessions/samples"));
 export const deleteSession = (id) => data(api.delete(`/sessions/${id}`));
 export const generateQuestions = (setup) => data(api.post("/interviews/questions", setup));
 export const evaluateInterview = (payload) => data(api.post("/interviews", payload));

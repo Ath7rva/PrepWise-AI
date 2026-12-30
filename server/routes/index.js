@@ -31,6 +31,8 @@ router.post("/interviews", protect, aiLimit, validate(interviews.evaluationSchem
 
 router.get("/sessions", protect, sessions.list);
 router.get("/sessions/summary", protect, sessions.summary);
+router.post("/sessions/samples", protect, sessions.addSamples);
+router.delete("/sessions/samples", protect, sessions.clearSamples);
 router.get("/sessions/:id", protect, sessions.read);
 router.delete("/sessions/:id", protect, sessions.remove);
 
