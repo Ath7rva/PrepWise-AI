@@ -5,8 +5,8 @@ import { useSlow } from "../lib/hooks";
 
 export function Logo({ to = "/" }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2.5 font-display text-xl font-bold">
-      <img src="/favicon.svg" alt="" width="30" height="30" /> <span className={to === "/" ? "" : "max-sm:sr-only"}>PrepWise</span>
+    <Link to={to} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight">
+      <img src="/favicon.svg" alt="" width="30" height="30" /> PrepWise
     </Link>
   );
 }
@@ -19,7 +19,7 @@ export function ThemeToggle() {
     setDark(!dark);
   };
   return (
-    <button type="button" onClick={toggle} className="grid size-11 place-items-center rounded-md hover:bg-ink/10" aria-label={dark ? "Use light theme" : "Use dark theme"}>
+    <button type="button" onClick={toggle} className="grid size-11 place-items-center rounded-lg hover:bg-current/10" aria-label={dark ? "Use light theme" : "Use dark theme"}>
       {dark ? <Sun size={19} /> : <Moon size={19} />}
     </button>
   );
@@ -43,7 +43,7 @@ export const WakingUp = () => (
 
 export function Problem({ message, onRetry }) {
   return (
-    <div role="alert" className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-md border border-pen bg-sheet px-4 py-3">
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-lg border border-pen bg-sheet px-4 text-ink py-3">
       <p>{message}</p>
       {onRetry && <button type="button" className="text-link min-h-9" onClick={onRetry}>Try again</button>}
     </div>

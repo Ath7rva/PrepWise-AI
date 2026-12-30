@@ -9,7 +9,7 @@ import re
 from http.server import BaseHTTPRequestHandler
 
 MAX_BODY = 60_000
-MAX_ANSWERS = 5
+MAX_ANSWERS = 8
 
 WORD = re.compile(r"[a-z0-9][a-z0-9'+#.]*", re.IGNORECASE)
 FILLERS = ("um", "uh", "er", "basically", "actually", "literally", "you know", "i mean", "kind of", "sort of", "and stuff")
@@ -64,5 +64,5 @@ class handler(BaseHTTPRequestHandler):
                 raise ValueError
             results = [analyze(str(item["answer"])) for item in answers]
         except (ValueError, KeyError, TypeError):
-            return self._reply(400, {"message": "Send a list of one to five answers."})
+            return self._reply(400, {"message": "Send a list of one to eight answers."})
         self._reply(200, {"results": results})

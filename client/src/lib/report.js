@@ -17,7 +17,7 @@ export async function downloadReport(session) {
   const bottom = doc.internal.pageSize.getHeight() - 56;
   let y = 64;
 
-  const write = (text, { size = 11, bold = false, gap = 8, color = [23, 39, 77] } = {}) => {
+  const write = (text, { size = 11, bold = false, gap = 8, color = [16, 32, 29] } = {}) => {
     doc.setFont("helvetica", bold ? "bold" : "normal").setFontSize(size).setTextColor(...color);
     for (const line of doc.splitTextToSize(latin(text), width)) {
       if (y > bottom) {
@@ -29,7 +29,7 @@ export async function downloadReport(session) {
     }
     y += gap;
   };
-  const grey = { color: [81, 96, 127], size: 10 };
+  const grey = { color: [84, 102, 96], size: 10 };
 
   write("PrepWise AI interview report", { size: 20, bold: true, gap: 2 });
   write(`${session.role}, ${session.difficulty}, ${formatDate(session.createdAt)}`, { ...grey, gap: 14 });

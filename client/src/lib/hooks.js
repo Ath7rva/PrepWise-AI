@@ -57,6 +57,46 @@ export function useDemo() {
   return { start, starting, error };
 }
 
+/** Microphone loudness from 0 to 1 while active. The audio is only measured, never recorded. */
+export function useMicLevel(active) {
+  const level = useRef(0);
+  useEffect(() => {
+    // Phones often give the microphone to one feature at a time, and dictation needs it more.
+    if (!active || !matchMedia("(pointer: fine)").matches) return undefined;
+    let closed = false;
+    let stream;
+    let audio;
+    let timer;
+    const open = async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (closed) return stream.getTracks().forEach((track) => track.stop());
+        audio = new AudioContext();
+        const analyser = audio.createAnalyser();
+        analyser.fftSize = 512;
+        audio.createMediaStreamSource(stream).connect(analyser);
+        const samples = new Uint8Array(analyser.fftSize);
+        timer = setInterval(() => {
+          analyser.getByteTimeDomainData(samples);
+          const power = samples.reduce((sum, value) => sum + ((value - 128) / 128) ** 2, 0) / samples.length;
+          level.current = Math.min(1, Math.sqrt(power) * 5);
+        }, 40);
+      } catch {
+        level.current = 0;
+      }
+    };
+    open();
+    return () => {
+      closed = true;
+      clearInterval(timer);
+      stream?.getTracks().forEach((track) => track.stop());
+      audio?.close();
+      level.current = 0;
+    };
+  }, [active]);
+  return level;
+}
+
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 /** Speech to text that adds to what is already typed instead of replacing it. */

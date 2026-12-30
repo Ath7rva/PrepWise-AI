@@ -36,16 +36,17 @@ const remove = async (req, res) => {
 const summary = async (req, res) => {
   const sessions = await Session.find({ user: req.user._id })
     .sort({ createdAt: 1 })
-    .select("role score technicalScore communicationScore confidenceScore problemSolvingScore createdAt isSample")
+    .select("role score technicalScore communicationScore confidenceScore problemSolvingScore createdAt isSample difficulty durationSeconds")
     .lean();
   res.json({
     total: sessions.length,
     averageScore: average(sessions, "score"),
     bestScore: sessions.reduce((best, item) => Math.max(best, item.score || 0), 0),
     hasSamples: sessions.some((item) => item.isSample),
+    practiceSeconds: sessions.reduce((sum, item) => sum + (item.durationSeconds || 0), 0),
     skills: skillAverages(sessions),
     weakest: weakestSkill(sessions),
-    trend: sessions.slice(-20).map(({ _id, role, score, createdAt }) => ({ id: _id, role, score, date: createdAt })),
+    trend: sessions.slice(-20).map(({ _id, role, difficulty, score, createdAt, isSample }) => ({ id: _id, role, difficulty, score, isSample, date: createdAt })),
   });
 };
 

@@ -66,4 +66,5 @@ export const loadSamples = () => data(api.post("/sessions/samples"));
 export const clearSamples = () => data(api.delete("/sessions/samples"));
 export const deleteSession = (id) => data(api.delete(`/sessions/${id}`));
 export const generateQuestions = (setup) => data(api.post("/interviews/questions", setup));
+export const askFollowUp = (payload) => data(api.post("/interviews/follow-up", payload, { timeout: 15000 }));
 export const evaluateInterview = (payload) => data(api.post("/interviews", payload));

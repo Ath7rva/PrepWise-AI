@@ -25,8 +25,9 @@ router.get("/auth/me", protect, auth.me);
 router.delete("/auth/me", protect, auth.deleteAccount);
 
 // AI routes are limited per account.
-const aiLimit = limit(20, 60, (req) => String(req.user._id));
+const aiLimit = limit(40, 60, (req) => String(req.user._id));
 router.post("/interviews/questions", protect, aiLimit, validate(interviews.questionsSchema), interviews.generateQuestions);
+router.post("/interviews/follow-up", protect, aiLimit, validate(interviews.followUpSchema), interviews.askFollowUp);
 router.post("/interviews", protect, aiLimit, validate(interviews.evaluationSchema), interviews.evaluateInterview);
 
 router.get("/sessions", protect, sessions.list);

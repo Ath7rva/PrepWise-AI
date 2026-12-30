@@ -7,6 +7,8 @@ AI Interview Platform: a mock interview preparation system that generates role s
 ## Features
 
 * Role based question generation by level, tech stack, job description and resume
+* Interview room with a speaking interviewer, voice answers, live pace and filler word tracking
+* Follow up questions based on the candidate's answer
 * Voice and text answers, with drafts saved during the interview
 * AI evaluation with a score, strengths, gaps, improvements and a model answer for each question
 * Answer analysis: length, filler words, sentence length and use of examples
@@ -58,6 +60,7 @@ server/models           User and Session schemas
 | POST | `/api/auth/login` | Sign in |
 | POST | `/api/auth/demo` | Open a demo workspace |
 | POST | `/api/interviews/questions` | Generate interview questions |
+| POST | `/api/interviews/follow-up` | Ask a follow up about an answer |
 | POST | `/api/interviews` | Evaluate answers and create a report |
 | GET | `/api/sessions` | List reports |
 | GET | `/api/sessions/summary` | Dashboard statistics |

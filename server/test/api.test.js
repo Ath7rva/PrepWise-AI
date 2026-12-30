@@ -113,6 +113,14 @@ test("the next model is used when the first one is gone or returns junk", async 
   assert.equal(post.mock.callCount(), 2);
 });
 
+test("a follow up is asked about the answer and short answers are refused", async () => {
+  const token = await openDemo();
+  modelSays({ question: "Why did you choose Redis for that counter?" });
+  const send = (answer) => request(app).post("/api/interviews/follow-up").set(as(token)).send({ role: "Developer", question: "How do you limit requests?", answer });
+  assert.match((await send("I would keep a counter in Redis for every client.").expect(200)).body.question, /Redis/);
+  await send("Redis.").expect(400);
+});
+
 test("a report is still created when the analysis service is unavailable", async () => {
   const token = await openDemo();
   modelSays(evaluation(80));

@@ -6,6 +6,7 @@ const text = { type: String, default: "" };
 const answerSchema = new mongoose.Schema(
   {
     question: { type: String, required: true },
+    followUp: { type: Boolean, default: false },
     answer: text, // empty when the candidate skipped the question
     feedback: text,
     score,

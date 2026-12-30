@@ -9,6 +9,7 @@ const DEEPSEEK = "deepseek/deepseek-chat";
 /** Models for each task, in order of preference. */
 const MODELS = {
   questions: [LLAMA, DEEPSEEK],
+  followUp: [DEEPSEEK, LLAMA],
   evaluation: [DEEPSEEK, LLAMA],
 };
 
@@ -27,7 +28,7 @@ function parseJson(text) {
  * Request JSON from the language model and validate it against a schema.
  * Models are tried in order. Returns the parsed data and the model that produced it.
  */
-async function askForJson({ task, system, user, schema, maxTokens = 3000 }) {
+async function askForJson({ task, system, user, schema, maxTokens = 3000, timeout = 55000 }) {
   for (const model of MODELS[task]) {
     try {
       const response = await axios.post(
@@ -43,7 +44,7 @@ async function askForJson({ task, system, user, schema, maxTokens = 3000 }) {
           ],
         },
         {
-          timeout: 55000,
+          timeout,
           headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}` },
         }
       );
