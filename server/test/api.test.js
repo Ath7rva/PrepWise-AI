@@ -113,6 +113,17 @@ test("the next model is used when the first one is gone or returns junk", async 
   assert.equal(post.mock.callCount(), 2);
 });
 
+test("questions are spoken as audio, and a voice outage returns 503", async () => {
+  const token = await openDemo();
+  const send = () => request(app).post("/api/interviews/speech").set(as(token)).send({ text: "What does an index do?" });
+  const post = mock.method(axios, "post", async () => ({ data: Buffer.from("mp3"), headers: { "content-type": "audio/mpeg" } }));
+  const { body, headers } = await send().expect(200);
+  assert.match(headers["content-type"], /audio\/mpeg/);
+  assert.equal(body.toString(), "mp3");
+  post.mock.mockImplementation(async () => ({ data: Buffer.from("{}"), headers: { "content-type": "application/json" } }));
+  await send().expect(503);
+});
+
 test("a follow up is asked about the answer and short answers are refused", async () => {
   const token = await openDemo();
   modelSays({ question: "Why did you choose Redis for that counter?" });

@@ -5,6 +5,7 @@ import { Problem, Spinner, WakingUp } from "../components/ui";
 import { errorMessage, generateQuestions } from "../lib/api";
 import { roles } from "../lib/roles";
 import { useSlow } from "../lib/hooks";
+import { preloadSpeech, unlockAudio } from "../lib/speech";
 
 export default function InterviewSetup({ onReady }) {
   const { state } = useLocation();
@@ -19,11 +20,13 @@ export default function InterviewSetup({ onReady }) {
 
   const submit = async (event) => {
     event.preventDefault();
+    if (form.voice) unlockAudio();
     setBusy(true);
     setError("");
     try {
       const { focusMode, voice, followUps, ...setup } = { ...form, count: Number(form.count) };
       const { questions, targetedSkill } = await generateQuestions(setup);
+      if (voice) preloadSpeech(questions[0]).catch(() => undefined);
       onReady({
         setup, focusMode, voice, targetedSkill,
         followUpsLeft: followUps ? (setup.count === 5 ? 2 : 1) : 0,

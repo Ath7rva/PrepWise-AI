@@ -7,7 +7,7 @@ import { Problem, Spinner } from "../components/ui";
 import { askFollowUp, errorMessage, evaluateInterview } from "../lib/api";
 import { clock } from "../lib/format";
 import { useDictation, useMicLevel } from "../lib/hooks";
-import { countFillers, countWords, speak, stopSpeaking } from "../lib/speech";
+import { countFillers, countWords, preloadSpeech, speak, stopSpeaking, unlockAudio, voiceLevel } from "../lib/speech";
 
 const ANSWER_LIMIT = 6000;
 const FOLLOW_UP_WORDS = 15;
@@ -47,7 +47,16 @@ export default function InterviewRoom({ run, setRun, onSaved }) {
     return stopSpeaking;
   }, [question, voice]);
 
-  const ask = () => speak(question, () => setSpeaking(true), () => setSpeaking(false));
+  // Have the next voice clip ready before it is needed.
+  const upcoming = items[index + 1]?.question;
+  useEffect(() => {
+    if (voice && upcoming) preloadSpeech(upcoming).catch(() => undefined);
+  }, [upcoming, voice]);
+
+  const ask = () => {
+    unlockAudio();
+    speak(question, () => setSpeaking(true), () => setSpeaking(false));
+  };
   const toggleDictation = () => {
     if (dictation.listening) return dictation.stop();
     stopSpeaking();
@@ -139,11 +148,11 @@ export default function InterviewRoom({ run, setRun, onSaved }) {
           <div className="my-auto grid gap-6">
             <p className="text-stage-soft">Question {index + 1} of {items.length}{followUp && ", follow up"}</p>
             <h1 ref={heading} tabIndex={-1} className="text-2xl leading-tight font-semibold outline-none sm:text-3xl xl:text-4xl">{question}</h1>
-            <VoiceLine mode={mode} level={level} className="h-16 text-voice sm:h-32" />
+            <VoiceLine mode={dictation.listening || speaking ? "live" : mode} level={dictation.listening ? level : voiceLevel} className="h-16 text-voice sm:h-32" />
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <p role="status" className="mr-auto text-stage-soft">{status}</p>
               <button type="button" className="btn-stage" onClick={ask} disabled={!voice}><RotateCcw size={16} /> Repeat</button>
-              <button type="button" className="btn-stage" aria-pressed={!voice} onClick={() => { stopSpeaking(); setSpeaking(false); update({ voice: !voice }); }}>{voice ? <><Volume2 size={17} /> Voice on</> : <><VolumeX size={17} /> Voice off</>}</button>
+              <button type="button" className="btn-stage" aria-pressed={!voice} onClick={() => { unlockAudio(); stopSpeaking(); setSpeaking(false); update({ voice: !voice }); }}>{voice ? <><Volume2 size={17} /> Voice on</> : <><VolumeX size={17} /> Voice off</>}</button>
             </div>
           </div>
           {run.focusMode && <FocusCamera count={run.warnings} onLeave={() => setRun((current) => ({ ...current, warnings: current.warnings + 1 }))} />}

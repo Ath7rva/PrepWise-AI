@@ -91,7 +91,7 @@ export default function Home() {
             <Part title="API" stack="Node.js, Express, JWT, Zod" text="Accounts, interviews, reports and rate limits" strong />
             <Flow />
             <div className="grid gap-3">
-              <Part title="Language models" stack="Llama 3.3 70B, DeepSeek" text="Questions, follow ups and evaluation" />
+              <Part title="AI models" stack="Llama 3.3 70B, DeepSeek, Inworld TTS" text="Questions, follow ups, evaluation and voice" />
               <Part title="Analysis service" stack="Python" text="Filler words, sentence length and examples" />
               <Part title="Database" stack="MongoDB Atlas, Mongoose" text="Users and reports, with automatic demo expiry" />
             </div>

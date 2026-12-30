@@ -4,7 +4,7 @@ const BARS = 56;
 
 /**
  * The voice of the conversation as a row of bars.
- * mode "speaking" animates the interviewer, "listening" follows the level ref (0 to 1), "idle" rests.
+ * mode "live" follows the level ref (0 to 1), "speaking" is a looping animation and "idle" rests.
  */
 export default function VoiceLine({ mode = "idle", level, className = "" }) {
   const canvas = useRef(null);
@@ -26,7 +26,7 @@ export default function VoiceLine({ mode = "idle", level, className = "" }) {
         element.height = Math.round(height * ratio);
       }
       const seconds = time / 1000;
-      if (mode === "listening" && time - lastSample > 45) {
+      if (mode === "live" && time - lastSample > 45) {
         history.copyWithin(0, 1);
         history[BARS - 1] = level?.current || 0;
         lastSample = time;
@@ -42,7 +42,7 @@ export default function VoiceLine({ mode = "idle", level, className = "" }) {
         if (mode === "speaking") {
           const phrase = 0.55 + 0.45 * Math.sin(seconds * 2.3) * Math.sin(seconds * 0.9);
           target = 0.07 + edge * phrase * Math.abs(Math.sin(seconds * 5.1 + index * 0.62) * Math.cos(seconds * 3.2 - index * 0.37)) * 0.9;
-        } else if (mode === "listening") {
+        } else if (mode === "live") {
           target = 0.05 + Math.min(0.95, history[index]);
         }
         heights[index] += (target - heights[index]) * (still ? 1 : 0.28);

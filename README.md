@@ -27,7 +27,7 @@ AI Interview Platform: a mock interview preparation system that generates role s
 | Backend | Node.js, Express, JSON Web Tokens, Zod |
 | Answer analysis | Python |
 | Database | MongoDB with Mongoose |
-| AI | Llama 3.3 70B (questions) and DeepSeek (evaluation) through OpenRouter |
+| AI | Llama 3.3 70B (questions) and DeepSeek (evaluation) and Inworld TTS-2 (interviewer voice) through OpenRouter |
 | Hosting | Vercel (frontend and Python service), Render (API), MongoDB Atlas |
 
 ## Architecture
@@ -60,6 +60,7 @@ server/models           User and Session schemas
 | POST | `/api/auth/login` | Sign in |
 | POST | `/api/auth/demo` | Open a demo workspace |
 | POST | `/api/interviews/questions` | Generate interview questions |
+| POST | `/api/interviews/speech` | Speak a question |
 | POST | `/api/interviews/follow-up` | Ask a follow up about an answer |
 | POST | `/api/interviews` | Evaluate answers and create a report |
 | GET | `/api/sessions` | List reports |
