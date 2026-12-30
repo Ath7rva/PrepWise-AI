@@ -19,6 +19,8 @@ EXAMPLE = re.compile(
     r"|\b\d+(\.\d+)?\s?(%|percent|ms|seconds|minutes|users|requests)",
     re.IGNORECASE,
 )
+
+
 def _words(text):
     return [word.strip(".'").lower() for word in WORD.findall(text) if word.strip(".'")]
 
