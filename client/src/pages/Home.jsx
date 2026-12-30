@@ -81,22 +81,6 @@ export default function Home() {
             </dl>
           </div>
         </section>
-
-        <section className="border-t border-line py-16 lg:py-20">
-          <h2 className="text-3xl sm:text-4xl">Architecture</h2>
-          <p className="mt-3 max-w-2xl text-lg text-soft">The evaluation and the delivery analysis run in parallel. Model output is validated against a schema before it is stored.</p>
-          <div className="mt-9 grid items-center gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1.5fr] lg:gap-4">
-            <Part title="Client" stack="React, Vite, Tailwind CSS" text="Interview room, voice input, dashboard and PDF export" />
-            <Flow />
-            <Part title="API" stack="Node.js, Express, JWT, Zod" text="Accounts, interviews, reports and rate limits" strong />
-            <Flow />
-            <div className="grid gap-3">
-              <Part title="AI models" stack="Llama 3.3 70B, DeepSeek, Inworld TTS" text="Questions, follow ups, evaluation and voice" />
-              <Part title="Analysis service" stack="Python" text="Filler words, sentence length and examples" />
-              <Part title="Database" stack="MongoDB Atlas, Mongoose" text="Users and reports, with automatic demo expiry" />
-            </div>
-          </div>
-        </section>
       </div>
 
       <section className="bg-stage text-white">
@@ -114,9 +98,3 @@ export default function Home() {
     </>
   );
 }
-
-const Part = ({ title, stack, text, strong }) => (
-  <div className={`grid content-center rounded-xl border p-5 ${strong ? "border-brand bg-tint" : "border-line bg-sheet"}`}><h3>{title}</h3><p className="font-medium text-brand">{stack}</p><p className="mt-1.5 text-soft">{text}</p></div>
-);
-
-const Flow = () => <div className="grid place-items-center text-soft" aria-hidden="true"><ArrowRight className="max-lg:rotate-90" /></div>;
