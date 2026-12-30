@@ -158,7 +158,7 @@ function Questions({ run, setRun }) {
   if (busy) {
     return (
       <div role="status" className="grid min-h-[50vh] place-content-center justify-items-center gap-3 text-center">
-        <Spinner size={30} /><h1>Marking your answers</h1><p className="text-soft">This usually takes 15 to 30 seconds. Keep this tab open.</p>
+        <Spinner size={30} /><h1>Marking your answers</h1><p className="text-soft">This usually takes about 10 seconds. Keep this tab open.</p>
       </div>
     );
   }
