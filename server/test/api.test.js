@@ -21,7 +21,7 @@ after(async () => {
 });
 afterEach(() => mock.restoreAll());
 
-const metrics = { wordCount: 5, averageSentenceLength: 5, fillerCount: 0, fillers: [], termsCovered: 1, termsTotal: 1, hasExample: false };
+const metrics = { wordCount: 5, averageSentenceLength: 5, fillerCount: 0, fillers: [], hasExample: false };
 const modelSays = (...replies) => {
   let call = 0;
   return mock.method(axios, "post", async (url, body) => {
@@ -88,7 +88,7 @@ test("evaluation clamps scores, zeroes skipped answers and averages the rest its
   assert.match(body.session.questions[1].feedback, /skipped/);
   assert.equal(body.session.questions[0].analysis.wordCount, 5);
   assert.equal(body.session.questions[1].analysis, undefined);
-  assert.match(body.session.evaluatedBy, /llama/);
+  assert.match(body.session.evaluatedBy, /deepseek/);
   assert.equal(body.session.score, 40);
   assert.equal(body.session.confidenceScore, 100);
   assert.equal(body.session.problemSolvingScore, 65);

@@ -98,11 +98,10 @@ function Metrics({ analysis }) {
     ["Words", analysis.wordCount],
     ["Words per sentence", analysis.averageSentenceLength],
     ["Filler words", analysis.fillerCount ? `${analysis.fillerCount} (${analysis.fillers.join(", ")})` : "None"],
-    ...(analysis.termsTotal ? [["Question keywords used", `${analysis.termsCovered} of ${analysis.termsTotal}`]] : []),
     ["Concrete example", analysis.hasExample ? "Yes" : "No"],
   ];
   return (
-    <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-3">
+    <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-4">
       {rows.map(([label, value]) => <div key={label}><dt className="text-sm text-soft">{label}</dt><dd className="font-semibold">{value}</dd></div>)}
     </dl>
   );

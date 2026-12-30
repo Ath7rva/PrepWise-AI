@@ -20,8 +20,6 @@ const answerSchema = new mongoose.Schema(
           averageSentenceLength: Number,
           fillerCount: Number,
           fillers: [String],
-          termsCovered: Number,
-          termsTotal: Number,
           hasExample: Boolean,
         },
         { _id: false }

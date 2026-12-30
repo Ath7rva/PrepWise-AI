@@ -49,8 +49,6 @@
           "averageSentenceLength": 10,
           "fillerCount": 0,
           "fillers": [],
-          "termsCovered": 2,
-          "termsTotal": 3,
           "hasExample": false
         }
       },
@@ -76,8 +74,6 @@
           "fillers": [
             "basically"
           ],
-          "termsCovered": 2,
-          "termsTotal": 5,
           "hasExample": false
         }
       }
@@ -132,8 +128,6 @@
           "averageSentenceLength": 16,
           "fillerCount": 0,
           "fillers": [],
-          "termsCovered": 2,
-          "termsTotal": 6,
           "hasExample": false
         }
       },
@@ -158,8 +152,6 @@
           "averageSentenceLength": 31,
           "fillerCount": 0,
           "fillers": [],
-          "termsCovered": 4,
-          "termsTotal": 7,
           "hasExample": false
         }
       }
@@ -215,8 +207,6 @@
           "averageSentenceLength": 19,
           "fillerCount": 0,
           "fillers": [],
-          "termsCovered": 3,
-          "termsTotal": 6,
           "hasExample": true
         }
       },
@@ -241,8 +231,6 @@
           "averageSentenceLength": 18,
           "fillerCount": 0,
           "fillers": [],
-          "termsCovered": 1,
-          "termsTotal": 5,
           "hasExample": false
         }
       }

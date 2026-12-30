@@ -9,7 +9,7 @@ AI Interview Platform: a mock interview preparation system that generates role s
 * Role based question generation by level, tech stack, job description and resume
 * Voice and text answers, with drafts saved during the interview
 * AI evaluation with a score, strengths, gaps, improvements and a model answer for each question
-* Answer analysis: length, filler words, question keyword coverage and use of examples
+* Answer analysis: length, filler words, sentence length and use of examples
 * Dashboard with score trend and a four skill breakdown
 * Targeted practice for the weakest skill
 * Optional proctored mode with a local camera preview and tab switch tracking
@@ -25,7 +25,7 @@ AI Interview Platform: a mock interview preparation system that generates role s
 | Backend | Node.js, Express, JSON Web Tokens, Zod |
 | Answer analysis | Python |
 | Database | MongoDB with Mongoose |
-| AI | Llama 3.3 70B through OpenRouter |
+| AI | Llama 3.3 70B (questions) and DeepSeek (evaluation) through OpenRouter |
 | Hosting | Vercel (frontend and Python service), Render (API), MongoDB Atlas |
 
 ## Architecture

@@ -7,7 +7,7 @@ const features = [
   ["Role based questions", "Questions generated for the selected role, level and tech stack, with optional job description and resume input."],
   ["Voice and text answers", "Respond by typing or with speech to text. Progress is saved throughout the interview."],
   ["Structured evaluation", "Every answer receives a score, strengths, gaps, improvements and a model answer."],
-  ["Answer analysis", "Measures length, filler words, question keyword coverage and use of examples in each response."],
+  ["Answer analysis", "Measures answer length, sentence length, filler words and use of concrete examples."],
   ["Progress tracking", "Score trends and a four skill breakdown across every completed interview."],
   ["Downloadable reports", "Export any interview as a PDF with the full evaluation."],
 ];

@@ -51,8 +51,8 @@ export async function downloadReport(session) {
     write("Your answer", { ...grey, gap: 0 });
     write(item.answer || "Not answered");
     if (item.analysis) {
-      const { wordCount, fillerCount, termsCovered, termsTotal, hasExample } = item.analysis;
-      write(`Words: ${wordCount}   Filler words: ${fillerCount}   Question keywords: ${termsCovered} of ${termsTotal}   Concrete example: ${hasExample ? "yes" : "no"}`, grey);
+      const { wordCount, fillerCount, hasExample } = item.analysis;
+      write(`Words: ${wordCount}   Filler words: ${fillerCount}   Concrete example: ${hasExample ? "yes" : "no"}`, grey);
     }
     write("Evaluation", { ...grey, gap: 0 });
     write(item.feedback);

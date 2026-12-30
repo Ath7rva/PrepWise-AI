@@ -3,11 +3,14 @@ const axios = require("axios");
 /** Thrown when the model gives no usable answer. The API turns it into a 503. */
 class AiUnavailable extends Error {}
 
-const models = () =>
-  (process.env.AI_MODELS || "meta-llama/llama-3.3-70b-instruct,deepseek/deepseek-chat")
-    .split(",")
-    .map((name) => name.trim())
-    .filter(Boolean);
+const LLAMA = "meta-llama/llama-3.3-70b-instruct";
+const DEEPSEEK = "deepseek/deepseek-chat";
+
+/** Models for each task, in order of preference. */
+const MODELS = {
+  questions: [LLAMA, DEEPSEEK],
+  evaluation: [DEEPSEEK, LLAMA],
+};
 
 function parseJson(text) {
   const cleaned = text.replace(/```(?:json)?/g, "").trim();
@@ -24,8 +27,8 @@ function parseJson(text) {
  * Request JSON from the language model and validate it against a schema.
  * Models are tried in order. Returns the parsed data and the model that produced it.
  */
-async function askForJson({ system, user, schema, maxTokens = 3000 }) {
-  for (const model of models()) {
+async function askForJson({ task, system, user, schema, maxTokens = 3000 }) {
+  for (const model of MODELS[task]) {
     try {
       const response = await axios.post(
         "https://openrouter.ai/api/v1/chat/completions",

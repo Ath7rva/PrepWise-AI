@@ -13,21 +13,17 @@ from analyze import analyze, handler  # noqa: E402
 
 class AnalyzeTest(unittest.TestCase):
     def test_counts_words_and_fillers(self):
-        result = analyze("What is a closure?", "Um, basically a closure is, you know, a function with its scope.")
+        result = analyze("Um, basically a closure is, you know, a function with its scope.")
         self.assertEqual(result["wordCount"], 12)
         self.assertEqual(result["fillers"], ["um", "basically", "you know"])
         self.assertEqual(result["fillerCount"], 3)
 
-    def test_term_coverage_ignores_word_endings(self):
-        result = analyze("How do React components share state?", "A React component can lift its states up.")
-        self.assertEqual((result["termsCovered"], result["termsTotal"]), (3, 4))
-
     def test_detects_a_concrete_example(self):
-        self.assertTrue(analyze("Q", "I reduced load time by 40%.")["hasExample"])
-        self.assertFalse(analyze("Q", "It is good practice.")["hasExample"])
+        self.assertTrue(analyze("I reduced load time by 40%.")["hasExample"])
+        self.assertFalse(analyze("It is good practice.")["hasExample"])
 
     def test_skipped_answer_has_no_analysis(self):
-        self.assertIsNone(analyze("What is REST?", "   "))
+        self.assertIsNone(analyze("   "))
 
 
 class HandlerTest(unittest.TestCase):
