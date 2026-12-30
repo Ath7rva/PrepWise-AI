@@ -59,22 +59,22 @@ function Setup({ onReady }) {
     <form onSubmit={submit} className="grid gap-7">
       <div>
         <h1>Set up your interview</h1>
-        <p className="mt-2 text-soft">Only the role is needed. No camera or microphone required.</p>
+        <p className="mt-2 text-soft">Choose a role and level. Add job details for more relevant questions.</p>
       </div>
       <div className="sheet grid gap-6">
         <label className="field">
           Role
           <input className="input" name="role" list="roles" value={form.role} onChange={change} placeholder="Frontend Developer" maxLength={80} autoComplete="off" required />
           <datalist id="roles">{roles.map((role) => <option key={role} value={role} />)}</datalist>
-          <small>Pick a suggestion or type any role</small>
+          <small>Choose from the list or enter any role</small>
         </label>
         <div className="grid gap-6 sm:grid-cols-3">
           <label className="field">Level<select className="input" name="difficulty" value={form.difficulty} onChange={change}><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
           <label className="field">Length<select className="input" name="count" value={form.count} onChange={change}><option value={3}>3 questions, about 5 min</option><option value={5}>5 questions, about 10 min</option></select></label>
-          <label className="field">Focus<select className="input" name="practiceMode" value={form.practiceMode} onChange={change}><option value="standard">Balanced mix</option><option value="weak-area">My weakest skill</option></select></label>
+          <label className="field">Focus<select className="input" name="practiceMode" value={form.practiceMode} onChange={change}><option value="standard">Balanced mix</option><option value="weak-area">Weakest skill</option></select></label>
         </div>
         <details className="border-t border-line pt-4">
-          <summary className="min-h-9 font-semibold">Make it specific to a job</summary>
+          <summary className="min-h-9 font-semibold">Job details and resume (optional)</summary>
           <div className="mt-4 grid gap-6">
             <div className="grid gap-6 sm:grid-cols-3">
               <label className="field">Experience<select className="input" name="experienceLevel" value={form.experienceLevel} onChange={change}><option value="">Any</option><option>Fresher</option><option>1 to 3 years</option><option>3 to 5 years</option><option>More than 5 years</option></select></label>
@@ -87,12 +87,12 @@ function Setup({ onReady }) {
         </details>
         <label className="flex items-start gap-3 border-t border-line pt-5">
           <input type="checkbox" name="focusMode" checked={form.focusMode} onChange={change} className="mt-1 size-5 accent-ink" />
-          <span><b className="font-semibold">Exam conditions</b><br /><span className="text-soft">Shows your camera and counts how often you leave the tab. The video stays on your device and is never recorded or sent.</span></span>
+          <span><b className="font-semibold">Proctored mode</b><br /><span className="text-soft">Displays your camera and tracks tab switches during the interview. Video stays on your device.</span></span>
         </label>
       </div>
       {error && <Problem message={error} />}
       <div className="flex flex-wrap items-center gap-5">
-        <button className="btn px-7" disabled={busy}>{busy && <Spinner />}{busy ? "Writing your questions" : "Start interview"}</button>
+        <button className="btn px-7" disabled={busy}>{busy && <Spinner />}{busy ? "Preparing questions" : "Start interview"}</button>
         {slow && <WakingUp />}
       </div>
     </form>
@@ -158,7 +158,7 @@ function Questions({ run, setRun }) {
   if (busy) {
     return (
       <div role="status" className="grid min-h-[50vh] place-content-center justify-items-center gap-3 text-center">
-        <Spinner size={30} /><h1>Marking your answers</h1><p className="text-soft">This usually takes about 10 seconds. Keep this tab open.</p>
+        <Spinner size={30} /><h1>Evaluating your answers</h1><p className="text-soft">Your report will be ready in a few seconds.</p>
       </div>
     );
   }
@@ -166,7 +166,7 @@ function Questions({ run, setRun }) {
   return (
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3 text-soft">
-        <p>{run.setup.role}, {run.setup.difficulty.toLowerCase()}{run.targetedSkill && `, aimed at ${run.targetedSkill.toLowerCase()}`}</p>
+        <p>{run.setup.role}, {run.setup.difficulty.toLowerCase()}{run.targetedSkill && `, focus on ${run.targetedSkill.toLowerCase()}`}</p>
         <p className="tabular-nums"><span className="sr-only">Time so far </span>{clock(seconds)}</p>
       </div>
       <div className="grid grid-flow-col gap-1.5" aria-hidden="true">{questions.map((question, position) => <i key={question + position} className={`h-1.5 ${position <= index ? "bg-ink" : "bg-line"}`} />)}</div>
@@ -176,7 +176,7 @@ function Questions({ run, setRun }) {
       <section className="sheet grid gap-5">
         <p className="text-soft">Question {index + 1} of {questions.length}</p>
         <h1 ref={heading} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">{questions[index]}</h1>
-        <textarea className="input font-serif text-lg leading-relaxed" rows={8} value={answers[index]} onChange={(event) => setAnswer(event.target.value)} readOnly={dictation.listening} aria-label="Your answer" placeholder="Answer as if you were speaking to the interviewer" />
+        <textarea className="input font-serif text-lg leading-relaxed" rows={8} value={answers[index]} onChange={(event) => setAnswer(event.target.value)} readOnly={dictation.listening} aria-label="Your answer" placeholder="Type your answer, or use dictation" />
         <div className="flex flex-wrap items-center gap-3">
           {dictation.supported && (
             <button type="button" className="btn-plain" aria-pressed={dictation.listening} onClick={() => (dictation.listening ? dictation.stop() : dictation.start(answers[index]))}>
@@ -194,12 +194,12 @@ function Questions({ run, setRun }) {
         <div className="flex gap-3">
           {index > 0 && <button type="button" className="btn-plain" onClick={() => move(-1)}>Back</button>}
           {leaving ? (
-            <span className="flex flex-wrap items-center gap-4">Lose these answers? <button type="button" className="text-link text-pen" onClick={() => setRun(null)}>Yes, discard</button><button type="button" className="text-link" onClick={() => setLeaving(false)}>Keep going</button></span>
+            <span className="flex flex-wrap items-center gap-4">Discard this interview? <button type="button" className="text-link text-pen" onClick={() => setRun(null)}>Discard</button><button type="button" className="text-link" onClick={() => setLeaving(false)}>Cancel</button></span>
           ) : <button type="button" className="text-link px-1" onClick={() => setLeaving(true)}>Discard interview</button>}
         </div>
         {last ? (
-          <button type="button" className="btn" onClick={finish} disabled={!answered}>{answered < questions.length && answered ? `Finish with ${questions.length - answered} skipped` : "Finish and get feedback"}</button>
-        ) : <button type="button" className="btn" onClick={() => move(1)}>{answers[index].trim() ? "Next question" : "Skip for now"}</button>}
+          <button type="button" className="btn" onClick={finish} disabled={!answered}>{answered < questions.length && answered ? `Submit with ${questions.length - answered} skipped` : "Submit interview"}</button>
+        ) : <button type="button" className="btn" onClick={() => move(1)}>{answers[index].trim() ? "Next question" : "Skip question"}</button>}
       </div>
     </div>
   );

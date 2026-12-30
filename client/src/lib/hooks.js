@@ -25,7 +25,7 @@ export function useLoad(load) {
   return { ...state, retry };
 }
 
-/** True once `busy` has lasted long enough that the visitor deserves an explanation. */
+/** True once `busy` has lasted longer than `delay`. */
 export function useSlow(busy, delay = 3500) {
   const [slow, setSlow] = useState(false);
   useEffect(() => {

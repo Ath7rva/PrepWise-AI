@@ -1,5 +1,4 @@
-// Runs once a day from vercel.json. The health check queries MongoDB, so the free
-// Atlas cluster never looks inactive and never gets paused (that broke login once).
+// Daily health check of the API and its database, scheduled in vercel.json.
 export default async function handler(request, response) {
   const api = process.env.VITE_API_URL || "https://prepwise-ai-backend-a16j.onrender.com";
   try {

@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
-// Fail in seconds with a clear 503. The default is to hold every query for ten
-// seconds and then leak "users.findOne() buffering timed out" to the visitor.
+// Fail fast when disconnected, so requests get a clear 503 instead of waiting.
 mongoose.set("bufferCommands", false);
 mongoose.set("sanitizeFilter", true);
 // Indexes are built in open() below, once there is a connection to build them on.

@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const Session = require("../models/Session");
 const { average, skillAverages, weakestSkill } = require("../services/scoring");
 
-// Old sessions hold webcam pictures from an earlier version. They are never sent out again.
+// Internal and sensitive fields are excluded from responses.
 const PRIVATE = "-proctoringMedia -resumeText -jobDescription -expiresAt -__v";
 
 const notFound = (res) => res.status(404).json({ message: "That session does not exist." });

@@ -15,7 +15,7 @@ export default function FocusCamera({ count, onLeave }) {
         if (closed) stream.getTracks().forEach((track) => track.stop());
         else if (video.current) video.current.srcObject = stream;
       } catch {
-        if (!closed) setError("The camera is off or blocked. You can carry on without it.");
+        if (!closed) setError("Camera unavailable. The interview can continue without it.");
       }
     };
     open();
@@ -31,7 +31,7 @@ export default function FocusCamera({ count, onLeave }) {
   return (
     <div className="flex items-center gap-4">
       {error ? <p>{error}</p> : <video ref={video} autoPlay muted playsInline className="h-24 w-32 -scale-x-100 rounded-md bg-ink object-cover" aria-label="Your camera" />}
-      <p className="text-soft">Left the tab {count} {count === 1 ? "time" : "times"}</p>
+      <p className="text-soft">Proctored mode. Tab switches: {count}</p>
     </div>
   );
 }

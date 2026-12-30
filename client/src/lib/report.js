@@ -37,7 +37,7 @@ export async function downloadReport(session) {
   write(`Technical ${session.technicalScore}   Communication ${session.communicationScore}   Structure ${session.confidenceScore}   Problem solving ${session.problemSolvingScore}`, { gap: 12 });
   write(session.feedback, { gap: 14 });
   if (session.nextPracticePlan?.length) {
-    write("What to practise next", { size: 13, bold: true, gap: 2 });
+    write("Recommended practice", { size: 13, bold: true, gap: 2 });
     session.nextPracticePlan.forEach((item, index) => write(`${index + 1}. ${item}`, { gap: 2 }));
     y += 14;
   }
@@ -49,10 +49,14 @@ export async function downloadReport(session) {
     write(`${index + 1}. ${item.question}`, { size: 13, bold: true, gap: 4 });
     write(`Score: ${item.score} out of 100`, { ...grey, gap: 6 });
     write("Your answer", { ...grey, gap: 0 });
-    write(item.answer || "Skipped");
-    write("Feedback", { ...grey, gap: 0 });
+    write(item.answer || "Not answered");
+    if (item.analysis) {
+      const { wordCount, fillerCount, termsCovered, termsTotal, hasExample } = item.analysis;
+      write(`Words: ${wordCount}   Filler words: ${fillerCount}   Question keywords: ${termsCovered} of ${termsTotal}   Concrete example: ${hasExample ? "yes" : "no"}`, grey);
+    }
+    write("Evaluation", { ...grey, gap: 0 });
     write(item.feedback);
-    write("A stronger answer", { ...grey, gap: 0 });
+    write("Model answer", { ...grey, gap: 0 });
     write(item.betterAnswer, { gap: 18 });
   });
   doc.save(`PrepWise ${latin(session.role).replace(/[^\w ]/g, "")} report.pdf`);

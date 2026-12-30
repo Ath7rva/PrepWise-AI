@@ -11,4 +11,4 @@ export const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds 
 export const scoreColor = (score) => (score >= 75 ? "text-pass" : score >= 50 ? "text-ink" : "text-pen");
 
 export const verdict = (score) =>
-  score >= 85 ? "Ready to interview" : score >= 65 ? "Solid, with gaps" : score >= 40 ? "Needs work" : "Start with the basics";
+  score >= 85 ? "Excellent" : score >= 70 ? "Good" : score >= 50 ? "Developing" : "Needs improvement";

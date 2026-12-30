@@ -5,7 +5,7 @@ import { Logo, ThemeToggle } from "./ui";
 
 const links = [
   ["/dashboard", "Overview"],
-  ["/sessions", "Sessions"],
+  ["/sessions", "Reports"],
 ];
 
 /** Shell for signed in pages. */
@@ -39,7 +39,7 @@ export default function Layout() {
           </button>
         </div>
       </header>
-      {user.isDemo && <p className="mb-6 border-l-4 border-mark pl-3 text-soft">Private demo with three sample sessions. Yours to try, deleted after 24 hours.</p>}
+      {user.isDemo && <p className="mb-6 border-l-4 border-mark pl-3 text-soft">Demo workspace with sample reports. Data is removed after 24 hours.</p>}
       <main className="grid gap-7"><Outlet /></main>
     </div>
   );

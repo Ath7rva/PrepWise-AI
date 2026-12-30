@@ -1,0 +1,252 @@
+[
+  {
+    "daysAgo": 9,
+    "role": "Frontend Developer",
+    "difficulty": "Beginner",
+    "durationSeconds": 412,
+    "skills": [
+      58,
+      60,
+      50,
+      52
+    ],
+    "feedback": "The core concepts are correct, but the answers stay at definition level. More depth on how and why each technique is used would raise the score.",
+    "strengths": [
+      "Correct use of terminology",
+      "Direct answers"
+    ],
+    "weaknesses": [
+      "Limited technical depth",
+      "Few supporting examples"
+    ],
+    "improvements": [
+      "Explain the reason behind each choice",
+      "Support each answer with an example"
+    ],
+    "nextPracticePlan": [
+      "React rendering and state management",
+      "Browser performance tools",
+      "Structuring answers with an example"
+    ],
+    "questions": [
+      {
+        "question": "What is the difference between state and props in React?",
+        "answer": "Props are passed from the parent component and state is managed inside the component. When state changes the component renders again.",
+        "score": 62,
+        "feedback": "Accurate distinction. The answer could also cover immutability of props and when to lift state up.",
+        "strengths": [
+          "Correct definitions"
+        ],
+        "weaknesses": [
+          "Does not mention that props are read only"
+        ],
+        "improvements": [
+          "Describe when to lift state to a parent"
+        ],
+        "betterAnswer": "Props are read only inputs that a parent passes to a child. State is owned by the component and updated through its setter. A change in either triggers a render. When two sibling components need the same data, the state should move to their closest shared parent.",
+        "analysis": {
+          "wordCount": 21,
+          "averageSentenceLength": 10,
+          "fillerCount": 0,
+          "fillers": [],
+          "termsCovered": 2,
+          "termsTotal": 3,
+          "hasExample": false
+        }
+      },
+      {
+        "question": "How would you improve the loading performance of a web page?",
+        "answer": "I would basically compress the images and make the JavaScript files smaller so the page loads faster.",
+        "score": 50,
+        "feedback": "Both techniques are valid. The answer does not describe how to measure the problem or confirm the improvement.",
+        "strengths": [
+          "Identifies two common causes"
+        ],
+        "weaknesses": [
+          "No measurement step"
+        ],
+        "improvements": [
+          "Start with Lighthouse or the Performance panel"
+        ],
+        "betterAnswer": "Start by measuring with Lighthouse to find the largest contributor. Common fixes are compressing images, splitting the JavaScript bundle by route, lazy loading content below the fold and caching static files. Measure again after each change to confirm the result.",
+        "analysis": {
+          "wordCount": 17,
+          "averageSentenceLength": 17,
+          "fillerCount": 1,
+          "fillers": [
+            "basically"
+          ],
+          "termsCovered": 2,
+          "termsTotal": 5,
+          "hasExample": false
+        }
+      }
+    ],
+    "score": 56
+  },
+  {
+    "daysAgo": 5,
+    "role": "Full Stack Developer",
+    "difficulty": "Intermediate",
+    "durationSeconds": 538,
+    "skills": [
+      70,
+      68,
+      64,
+      67
+    ],
+    "feedback": "Good understanding of authentication and API design. The answers would be stronger with a clear comparison of alternatives.",
+    "strengths": [
+      "Solid grasp of API fundamentals",
+      "Logical flow"
+    ],
+    "weaknesses": [
+      "Alternatives are not compared"
+    ],
+    "improvements": [
+      "State one trade off for each design choice"
+    ],
+    "nextPracticePlan": [
+      "Token storage and refresh strategies",
+      "Pagination approaches",
+      "Comparing design alternatives"
+    ],
+    "questions": [
+      {
+        "question": "How would you secure a REST API with JSON Web Tokens?",
+        "answer": "The server signs a token when the user logs in. The client sends the token with each request, and middleware on the API verifies the signature and expiry before the route runs.",
+        "score": 72,
+        "feedback": "Covers signing, transport and verification. Refresh tokens and secure storage were not discussed.",
+        "strengths": [
+          "Clear description of the authentication flow"
+        ],
+        "weaknesses": [
+          "No refresh or revocation strategy"
+        ],
+        "improvements": [
+          "Explain how a stolen token is handled"
+        ],
+        "betterAnswer": "The server signs a short lived access token after login, and middleware verifies its signature and expiry on every protected route. A longer lived refresh token, stored in an HTTP only cookie, issues new access tokens and can be revoked. Sensitive data never goes in the token payload.",
+        "analysis": {
+          "wordCount": 32,
+          "averageSentenceLength": 16,
+          "fillerCount": 0,
+          "fillers": [],
+          "termsCovered": 2,
+          "termsTotal": 6,
+          "hasExample": false
+        }
+      },
+      {
+        "question": "How would you design an endpoint that returns a very large list of records?",
+        "answer": "I would add pagination with a limit and page number so the endpoint returns a small list of records each time, and put an index on the field used for sorting.",
+        "score": 66,
+        "feedback": "Pagination with an index is a sound approach. Cursor based pagination would be worth mentioning for data that changes often.",
+        "strengths": [
+          "Practical solution",
+          "Considers database indexing"
+        ],
+        "weaknesses": [
+          "Does not cover cursor pagination"
+        ],
+        "improvements": [
+          "Compare offset and cursor pagination"
+        ],
+        "betterAnswer": "Return the records in pages with an enforced maximum size, and index the sort field. Offset pagination is simple and supports jumping to a page, while cursor pagination stays fast and consistent on large or frequently changing data. The response includes the next cursor so the client can continue.",
+        "analysis": {
+          "wordCount": 31,
+          "averageSentenceLength": 31,
+          "fillerCount": 0,
+          "fillers": [],
+          "termsCovered": 4,
+          "termsTotal": 7,
+          "hasExample": false
+        }
+      }
+    ],
+    "score": 69
+  },
+  {
+    "daysAgo": 1,
+    "role": "Full Stack Developer",
+    "difficulty": "Intermediate",
+    "durationSeconds": 605,
+    "skills": [
+      80,
+      78,
+      72,
+      77
+    ],
+    "feedback": "Strong session with well reasoned answers and relevant examples. Opening each answer with the key point would improve structure further.",
+    "strengths": [
+      "Explains the reasoning behind decisions",
+      "Uses relevant examples"
+    ],
+    "weaknesses": [
+      "Key point sometimes comes late"
+    ],
+    "improvements": [
+      "Lead with the conclusion, then add detail"
+    ],
+    "nextPracticePlan": [
+      "Leading with the main point",
+      "Scaling shared state across servers",
+      "System design fundamentals"
+    ],
+    "questions": [
+      {
+        "question": "How would you manage shared state in a growing React application?",
+        "answer": "I keep state close to the component that uses it and lift it only when it needs to be shared. For application wide state such as the signed in user I use a store like Zustand, and server data stays in a query cache. For example, a shopping cart belongs in the store but a dropdown stays local.",
+        "score": 81,
+        "feedback": "Well organised answer that separates local, shared and server state, supported by a relevant example.",
+        "strengths": [
+          "Clear categories of state",
+          "Relevant example"
+        ],
+        "weaknesses": [
+          "Could mention render performance"
+        ],
+        "improvements": [
+          "Explain how selectors reduce renders"
+        ],
+        "betterAnswer": "State falls into three groups. Local interface state stays in the component. Shared client state, such as the signed in user, goes in a small store with selectors so components render only when their slice changes. Server data belongs in a query cache that handles loading, caching and refetching.",
+        "analysis": {
+          "wordCount": 58,
+          "averageSentenceLength": 19,
+          "fillerCount": 0,
+          "fillers": [],
+          "termsCovered": 3,
+          "termsTotal": 6,
+          "hasExample": true
+        }
+      },
+      {
+        "question": "How would you implement rate limiting for a public API?",
+        "answer": "I would count requests for each client in a fixed time window and return status 429 when the limit is reached. The counter should be stored in Redis so every server shares the same limit.",
+        "score": 75,
+        "feedback": "Correct approach that accounts for multiple servers. Sliding window or token bucket algorithms could be compared.",
+        "strengths": [
+          "Considers a distributed setup",
+          "Uses the correct status code"
+        ],
+        "weaknesses": [
+          "Only one algorithm is discussed"
+        ],
+        "improvements": [
+          "Compare fixed window with token bucket"
+        ],
+        "betterAnswer": "Identify the client by API key or address, count requests in Redis so all servers share the limit, and return 429 with a retry time when it is exceeded. A fixed window is simple but allows bursts at the boundary, while a token bucket smooths traffic and permits short bursts.",
+        "analysis": {
+          "wordCount": 35,
+          "averageSentenceLength": 18,
+          "fillerCount": 0,
+          "fillers": [],
+          "termsCovered": 1,
+          "termsTotal": 5,
+          "hasExample": false
+        }
+      }
+    ],
+    "score": 78
+  }
+]

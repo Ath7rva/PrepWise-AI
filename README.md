@@ -1,66 +1,89 @@
 # PrepWise AI
 
-Mock interviews that mark every answer. Pick a role, answer three or five questions by typing or talking, and get a score, notes and a stronger version of each answer.
+AI Interview Platform: a mock interview preparation system that generates role specific questions, evaluates every answer and tracks progress over time.
 
-**Live demo:** https://prep-wise-ai-opal.vercel.app (press "Try it without an account")
+**Live demo:** https://prep-wise-ai-opal.vercel.app
 
-The API runs on a free server that sleeps when idle, so the first request of the day can take up to a minute.
+## Features
 
-## Try this in three minutes
+* Role based question generation by level, tech stack, job description and resume
+* Voice and text answers, with drafts saved during the interview
+* AI evaluation with a score, strengths, gaps, improvements and a model answer for each question
+* Answer analysis: length, filler words, question keyword coverage and use of examples
+* Dashboard with score trend and a four skill breakdown
+* Targeted practice for the weakest skill
+* Optional proctored mode with a local camera preview and tab switch tracking
+* PDF report export
+* Email accounts and a demo workspace
+* Light and dark themes
 
-1. Open the demo. It starts with three sample sessions so the overview is not empty.
-2. Press "Practise structure". The next interview aims at your weakest skill.
-3. Answer one question well, one badly, and skip the last. Compare the notes.
-4. Refresh the page halfway through. Your answers are still there.
+## Tech stack
 
-## How it works
-
-```
-React + Tailwind (Vercel)  >  Express API (Render)  >  MongoDB Atlas
-                                     |
-                                     +>  OpenRouter language models
-```
-
-| Part | What it does |
+| Layer | Technology |
 | --- | --- |
-| `client/src/pages` | One file per screen: Home, Auth, Dashboard, Interview, Report, Sessions |
-| `client/src/lib/hooks.js` | Loading, demo and dictation logic shared by the pages |
-| `server/services/ai.js` | Every model call. Replies must match a Zod schema or they are rejected |
-| `server/controllers/interviewController.js` | The interviewer prompts, input limits and scoring |
-| `server/services/demo.js` | Private demo accounts that MongoDB deletes after 24 hours |
-| `server/test/api.test.js` | API tests against a real in memory MongoDB |
+| Frontend | React, Vite, Tailwind CSS, Recharts, Axios |
+| Backend | Node.js, Express, JSON Web Tokens, Zod |
+| Answer analysis | Python |
+| Database | MongoDB with Mongoose |
+| AI | Llama 3.3 70B through OpenRouter |
+| Hosting | Vercel (frontend and Python service), Render (API), MongoDB Atlas |
 
-## Decisions worth asking about
+## Architecture
 
-* **The model does not do the arithmetic.** It scores each answer. The server clamps the scores, sets skipped answers to zero and averages them.
-* **No invented feedback.** If every model in `AI_MODELS` fails, the API returns 503, nothing is saved, and the page keeps your answers for a retry.
-* **Candidate text is data, not instructions.** Resume, job description and answers are wrapped in tags, and the prompt tells the model to ignore commands inside them.
-* **A health check that checks something.** `/health` pings MongoDB. The old one only proved that Node was running, so a paused database went unnoticed.
-* **Camera is optional and stays local.** Exam conditions shows a preview and counts tab switches. An earlier version uploaded webcam pictures, which was slow and unnecessary, so that was removed.
-* **Limits per account.** The two routes that cost money are rate limited by user, not by address.
+```
+React client  >  Express API  >  MongoDB
+                     |
+                     +>  Language model (questions and evaluation)
+                     +>  Python service (answer analysis)
+```
 
-## Limits
+The API requests the evaluation and the analysis in parallel. Model output is validated against a schema before it is stored, and the overall score is calculated on the server.
 
-* Feedback comes from a language model. Treat it as practice notes, not a hiring decision.
-* Dictation uses the browser's speech recognition, which works in Chrome, Edge and Safari. Typing works everywhere.
-* Rate limits are kept in memory, which is fine for one server and would need Redis for more.
+## Project structure
 
-## Run it locally
+```
+client/src/pages        Home, Auth, Dashboard, Interview, Reports
+client/src/lib          API client, hooks, PDF export
+client/api/analyze.py   Python answer analysis service
+server/controllers      Request handling for accounts, interviews and reports
+server/services         Language model, analysis, scoring and demo workspace
+server/models           User and Session schemas
+```
+
+## API
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/demo` | Open a demo workspace |
+| POST | `/api/interviews/questions` | Generate interview questions |
+| POST | `/api/interviews` | Evaluate answers and create a report |
+| GET | `/api/sessions` | List reports |
+| GET | `/api/sessions/summary` | Dashboard statistics |
+| GET | `/api/sessions/:id` | Read one report |
+| DELETE | `/api/sessions/:id` | Delete a report |
+| GET | `/health` | API and database status |
+
+## Getting started
 
 ```bash
 cd server
-cp .env.example .env        # MongoDB address, a JWT secret and an OpenRouter key
+cp .env.example .env
 npm install
-npm run dev                 # http://localhost:5000
+npm run dev
 
 cd ../client
 npm install
-npm run dev                 # http://localhost:5173
+npm run dev
 ```
+
+The client runs on http://localhost:5173 and the API on http://localhost:5000.
 
 ## Tests
 
 ```bash
 cd server && npm test
+python -m unittest discover -s tests
 cd client && npm run lint && npm run build
 ```

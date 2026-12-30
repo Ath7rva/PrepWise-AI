@@ -4,7 +4,7 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV ? "http://localhost:5000" : "https://prepwise-ai-backend-a16j.onrender.com");
 
-// Evaluating five answers can take a while, and the free server may need to wake up first.
+// Allows for long AI evaluations and server cold starts.
 const api = axios.create({ baseURL: `${API_URL}/api`, timeout: 120000 });
 
 api.interceptors.request.use((config) => {
@@ -22,7 +22,7 @@ api.interceptors.response.use(undefined, (error) => {
   return Promise.reject(error);
 });
 
-/** The one place that turns a failed request into something a person can act on. */
+/** Convert a failed request into a user facing message. */
 export function errorMessage(error) {
   const message = error.response?.data?.message;
   if (message) return message;
@@ -50,7 +50,7 @@ export function clearSession() {
   sessionStorage.removeItem("interview");
 }
 
-/** Ping the server as soon as someone lands, so it is awake by the time they click. */
+/** Warm up the API as soon as the site loads. */
 export const wakeServer = () => fetch(`${API_URL}/health`).catch(() => undefined);
 
 const data = (request) => request.then((response) => response.data);

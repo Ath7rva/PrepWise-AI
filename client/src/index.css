@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The look of a marked answer sheet: blue ink, yellow highlighter, red pen. */
+/* Design tokens for the light and dark themes. */
 :root {
   --c-desk: #e8edf4;
   --c-sheet: #ffffff;

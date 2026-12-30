@@ -7,10 +7,10 @@ import { useLoad } from "../lib/hooks";
 export default function Sessions() {
   const { data, error, retry } = useLoad(fetchSessions);
   if (error) return <Problem message={error} onRetry={retry} />;
-  if (!data) return <Loading label="Loading your sessions" />;
+  if (!data) return <Loading label="Loading reports" />;
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4"><h1>Sessions</h1><Link className="btn" to="/interview">New interview</Link></div>
+      <div className="flex flex-wrap items-center justify-between gap-4"><h1>Interview reports</h1><Link className="btn" to="/interview">New interview</Link></div>
       {data.sessions.length ? (
         <ul className="overflow-hidden rounded-lg border border-line bg-sheet">
           {data.sessions.map((session) => (
@@ -19,13 +19,13 @@ export default function Sessions() {
                 <span className={`font-display text-3xl font-bold ${scoreColor(session.score)}`}>{session.score}</span>
                 <span>
                   <b className="font-display text-lg">{session.role}</b>
-                  <span className="block text-soft">{session.difficulty}, {session.questionCount} {session.questionCount === 1 ? "question" : "questions"}, {formatDate(session.createdAt)}{session.isSample && ", sample"}</span>
+                  <span className="block text-soft">{session.difficulty}, {session.questionCount} {session.questionCount === 1 ? "question" : "questions"}, {formatDate(session.createdAt)}{session.isSample && ", sample report"}</span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="sheet">No sessions yet. Your first interview will show up here with every answer marked.</p>}
+      ) : <p className="sheet">No reports yet. Complete an interview to generate your first report.</p>}
     </>
   );
 }

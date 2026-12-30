@@ -38,7 +38,7 @@ export function Loading({ label }) {
 }
 
 export const WakingUp = () => (
-  <p className="max-w-sm text-soft">The API runs on a free server that sleeps when nobody visits. Waking it takes up to a minute, then it is quick.</p>
+  <p className="max-w-sm text-soft">Starting the server. The first request can take up to a minute.</p>
 );
 
 export function Problem({ message, onRetry }) {
@@ -59,8 +59,8 @@ export class ErrorBoundary extends Component {
     if (!this.state.failed) return this.props.children;
     return (
       <main className="grid min-h-screen place-content-center justify-items-start gap-4 p-6">
-        <h1>This page hit a problem</h1>
-        <p>Your finished sessions are saved. Reload to carry on.</p>
+        <h1>Something went wrong</h1>
+        <p>Your saved reports are not affected. Reload the page to continue.</p>
         <button type="button" className="btn" onClick={() => window.location.assign("/dashboard")}>Reload PrepWise</button>
       </main>
     );

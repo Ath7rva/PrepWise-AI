@@ -24,7 +24,7 @@ router.post("/auth/demo", limit(20, 15), auth.demo);
 router.get("/auth/me", protect, auth.me);
 router.delete("/auth/me", protect, auth.deleteAccount);
 
-// These two cost money, so they are limited per account rather than per address.
+// AI routes are limited per account.
 const aiLimit = limit(20, 60, (req) => String(req.user._id));
 router.post("/interviews/questions", protect, aiLimit, validate(interviews.questionsSchema), interviews.generateQuestions);
 router.post("/interviews", protect, aiLimit, validate(interviews.evaluationSchema), interviews.evaluateInterview);

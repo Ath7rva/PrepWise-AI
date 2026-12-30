@@ -13,6 +13,21 @@ const answerSchema = new mongoose.Schema(
     weaknesses: [String],
     improvements: [String],
     betterAnswer: text,
+    analysis: {
+      type: new mongoose.Schema(
+        {
+          wordCount: Number,
+          averageSentenceLength: Number,
+          fillerCount: Number,
+          fillers: [String],
+          termsCovered: Number,
+          termsTotal: Number,
+          hasExample: Boolean,
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
   },
   { _id: false }
 );
@@ -43,6 +58,7 @@ const sessionSchema = new mongoose.Schema(
     weaknesses: [String],
     improvements: [String],
     nextPracticePlan: [String],
+    evaluatedBy: text,
     isSample: { type: Boolean, default: false },
     expiresAt: { type: Date, index: { expireAfterSeconds: 0 } },
   },

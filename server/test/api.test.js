@@ -21,9 +21,14 @@ after(async () => {
 });
 afterEach(() => mock.restoreAll());
 
+const metrics = { wordCount: 5, averageSentenceLength: 5, fillerCount: 0, fillers: [], termsCovered: 1, termsTotal: 1, hasExample: false };
 const modelSays = (...replies) => {
   let call = 0;
-  return mock.method(axios, "post", async () => {
+  return mock.method(axios, "post", async (url, body) => {
+    if (url.endsWith("/api/analyze")) {
+      if (modelSays.analysisDown) throw new Error("down");
+      return { data: { results: body.answers.map(({ answer }) => (answer ? metrics : null)) } };
+    }
     const reply = replies[Math.min(call++, replies.length - 1)];
     if (reply instanceof Error) throw reply;
     return { data: { choices: [{ message: { content: typeof reply === "string" ? reply : JSON.stringify(reply) } }] } };
@@ -80,7 +85,10 @@ test("evaluation clamps scores, zeroes skipped answers and averages the rest its
     answers: [{ question: "What is a closure?", answer: "A function with its scope." }, { question: "What is hoisting?", answer: "" }],
   }).expect(201);
   assert.equal(body.session.questions[1].score, 0);
-  assert.match(body.session.questions[1].feedback, /Skipped/);
+  assert.match(body.session.questions[1].feedback, /skipped/);
+  assert.equal(body.session.questions[0].analysis.wordCount, 5);
+  assert.equal(body.session.questions[1].analysis, undefined);
+  assert.match(body.session.evaluatedBy, /llama/);
   assert.equal(body.session.score, 40);
   assert.equal(body.session.confidenceScore, 100);
   assert.equal(body.session.problemSolvingScore, 65);
@@ -94,7 +102,19 @@ test("the next model is used when the first one is gone or returns junk", async 
   assert.equal(post.mock.callCount(), 2);
 });
 
-test("a dead AI provider is an honest 503 and saves nothing", async () => {
+test("a report is still created when the analysis service is unavailable", async () => {
+  const token = await openDemo();
+  modelSays(evaluation(80));
+  modelSays.analysisDown = true;
+  const { body } = await request(app).post("/api/interviews").set(as(token)).send({
+    role: "Developer", answers: [{ question: "What is a closure?", answer: "A function with its scope." }],
+  }).expect(201);
+  modelSays.analysisDown = false;
+  assert.equal(body.session.score, 80);
+  assert.equal(body.session.questions[0].analysis, undefined);
+});
+
+test("an AI provider outage returns 503 and saves nothing", async () => {
   const token = await openDemo();
   modelSays(new Error("down"));
   await request(app).post("/api/interviews").set(as(token)).send({

@@ -23,7 +23,7 @@ app.use(express.json({ limit: "200kb" }));
 
 app.get("/", (req, res) => res.json({ name: "PrepWise AI API", health: "/health" }));
 
-// Really asks the database. A health check that only proves Node is running hid a dead database before.
+// Reports the state of the API and its database connection.
 app.get("/health", async (req, res) => {
   try {
     await connect();
@@ -37,7 +37,7 @@ app.get("/health", async (req, res) => {
 app.use("/api", requireDatabase, routes);
 app.use((req, res) => res.status(404).json({ message: "Not found" }));
 
-// Express 5 forwards rejected promises here, so controllers need no try/catch.
+// Central error handler. Express 5 forwards rejected promises here.
 // eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   if (error instanceof AiUnavailable) return res.status(503).json({ message: error.message });

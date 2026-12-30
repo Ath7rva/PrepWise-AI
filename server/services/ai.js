@@ -4,7 +4,7 @@ const axios = require("axios");
 class AiUnavailable extends Error {}
 
 const models = () =>
-  (process.env.AI_MODELS || "deepseek/deepseek-chat,openai/gpt-oss-120b")
+  (process.env.AI_MODELS || "meta-llama/llama-3.3-70b-instruct,deepseek/deepseek-chat")
     .split(",")
     .map((name) => name.trim())
     .filter(Boolean);
@@ -21,8 +21,8 @@ function parseJson(text) {
 }
 
 /**
- * Ask for JSON and check it against a schema before anyone sees it.
- * Tries each configured model once. There is no canned answer to hide a failure.
+ * Request JSON from the language model and validate it against a schema.
+ * Models are tried in order. Returns the parsed data and the model that produced it.
  */
 async function askForJson({ system, user, schema, maxTokens = 3000 }) {
   for (const model of models()) {
@@ -44,7 +44,7 @@ async function askForJson({ system, user, schema, maxTokens = 3000 }) {
           headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}` },
         }
       );
-      return schema.parse(parseJson(response.data.choices[0].message.content));
+      return { data: schema.parse(parseJson(response.data.choices[0].message.content)), model };
     } catch (error) {
       console.error("ai_model_failed", model, error.response?.status || error.name);
     }

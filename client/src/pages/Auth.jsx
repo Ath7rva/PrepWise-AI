@@ -55,8 +55,8 @@ export default function Auth({ mode }) {
         {slow && <WakingUp />}
         <p>{signup ? "Already have an account?" : "New here?"} <Link className="text-link" to={signup ? "/login" : "/signup"}>{signup ? "Sign in" : "Create an account"}</Link></p>
         <div className="grid justify-items-start gap-3 border-t border-line pt-7">
-          <p>Just looking around? The demo needs no email.</p>
-          <button type="button" className="btn-plain" onClick={demo.start} disabled={busy || demo.starting}>{demo.starting && <Spinner />}Open the demo</button>
+          <p>Explore the platform with a demo account.</p>
+          <button type="button" className="btn-plain" onClick={demo.start} disabled={busy || demo.starting}>{demo.starting && <Spinner />}Continue with demo</button>
         </div>
       </main>
     </div>
