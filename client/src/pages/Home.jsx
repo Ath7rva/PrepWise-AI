@@ -6,8 +6,6 @@ import { Logo, Problem, Spinner } from "../components/ui";
 import { getUser } from "../lib/api";
 import { useDemo, useSlow } from "../lib/hooks";
 
-const REPO = "https://github.com/Ath7rva/PrepWise-AI";
-
 const steps = [
   ["Set up", "Choose a role, level and length. Add a job description or resume and the questions adapt to it."],
   ["Interview", "Answer by voice or text while the interviewer speaks, listens and asks follow up questions."],
@@ -38,7 +36,6 @@ export default function Home() {
           <header className="flex min-h-20 items-center justify-between gap-4">
             <Logo />
             <nav className="flex items-center gap-3 sm:gap-6">
-              <a className="font-medium text-stage-soft hover:text-white max-sm:hidden" href={REPO}>Source code</a>
               {user ? <Link className="btn-stage" to="/dashboard">Open dashboard</Link> : <><Link className="font-medium text-stage-soft hover:text-white" to="/login">Sign in</Link><Link className="btn-stage max-sm:hidden" to="/signup">Create account</Link></>}
             </nav>
           </header>
@@ -90,8 +87,7 @@ export default function Home() {
           {start}
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-stage-line py-6 text-stage-soft">
-          <p>Built by Atharva Salunke</p>
-          <a className="text-link text-white" href={REPO}>View the source on GitHub</a>
+          <p>© {new Date().getFullYear()} PrepWise</p>
         </footer>
         </div>
       </section>
