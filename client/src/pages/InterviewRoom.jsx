@@ -186,7 +186,7 @@ function Evaluating({ answers }) {
     <div role="status" className="fixed inset-0 z-50 grid place-content-center justify-items-center gap-6 bg-stage px-6 text-center text-white">
       <VoiceLine mode="speaking" className="h-24 max-w-md text-voice" />
       <h1>Evaluating your answers</h1>
-      <p className="max-w-md text-stage-soft">Scoring {answers} {answers === 1 ? "answer" : "answers"} for accuracy, structure and delivery. Your report opens in a few seconds.</p>
+      <p className="max-w-md text-stage-soft">Scoring {answers} {answers === 1 ? "answer" : "answers"} for accuracy, structure and delivery. This can take up to 30 seconds.</p>
     </div>
   );
 }
