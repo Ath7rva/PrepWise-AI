@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import Chair from "../components/Chair";
+import { roundColors } from "../lib/rounds";
 import { Problem, Spinner, WakingUp } from "../components/ui";
 import { errorMessage, generateQuestions } from "../lib/api";
 import { roles } from "../lib/roles";
@@ -9,9 +11,10 @@ import { preloadSpeech, unlockAudio } from "../lib/speech";
 
 export default function InterviewSetup({ onReady }) {
   const { state } = useLocation();
+  const { job, round } = state || {};
   const [form, setForm] = useState({
     role: "", difficulty: "Intermediate", count: "3", practiceMode: "standard",
-    experienceLevel: "", techStack: "", company: "", jobDescription: "", resumeText: "", focusMode: false, voice: true, followUps: true, ...state,
+    experienceLevel: "", techStack: "", company: "", jobDescription: "", focusMode: false, voice: true, followUps: true, ...(job ? { role: job.role, difficulty: job.level, jobId: job.id, round: round.key } : state),
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -28,7 +31,7 @@ export default function InterviewSetup({ onReady }) {
       const { questions, targetedSkill } = await generateQuestions(setup);
       if (voice) preloadSpeech(questions[0]).catch(() => undefined);
       onReady({
-        setup, focusMode, voice, targetedSkill,
+        setup, roundTitle: round?.title, focusMode, voice, targetedSkill,
         followUpsLeft: followUps ? (setup.count === 5 ? 2 : 1) : 0,
         items: questions.map((question) => ({ question, answer: "", followUp: false })),
         index: 0, startedAt: Date.now(), warnings: 0,
@@ -42,13 +45,16 @@ export default function InterviewSetup({ onReady }) {
   return (
     <form onSubmit={submit} className="grid gap-6">
       <div>
-        <h1>New interview</h1>
-        <p className="mt-1.5 text-soft">Choose a role and level. Add job details for more relevant questions.</p>
+        {job && <p className="mb-4"><Link className="text-link" to={`/jobs/${job.id}`}>Back to the plan</Link></p>}
+        <h1>{job ? `${round.title} round` : "New interview"}</h1>
+        <p className="mt-1.5 text-soft">{job ? `${job.role}${job.company ? ` at ${job.company}` : ""}` : "A quick interview for any role. Your saved resume is used for the questions."}</p>
       </div>
 
       <div className="grid items-start gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="sheet grid gap-7">
-          <div className="grid gap-3">
+          {job ? (
+            <div className={`flex items-center gap-5 rounded-xl p-5 text-[#16171d] ${roundColors[round.type]}`}><Chair type={round.type} className="h-28 shrink-0" /><p className="text-lg">{round.focus}</p></div>
+          ) : <div className="grid gap-3">
             <label className="field">
               Role
               <input className="input" name="role" value={form.role} onChange={change} placeholder="Enter any role" maxLength={80} autoComplete="off" required />
@@ -56,10 +62,10 @@ export default function InterviewSetup({ onReady }) {
             <div className="flex flex-wrap gap-2">
               {roles.map((role) => <button key={role} type="button" aria-pressed={form.role === role} onClick={() => setForm({ ...form, role })} className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium hover:border-soft aria-pressed:border-brand aria-pressed:bg-tint aria-pressed:text-brand">{role}</button>)}
             </div>
-          </div>
-          <Choice label="Level" name="difficulty" value={form.difficulty} onChange={change} options={[["Beginner"], ["Intermediate"], ["Advanced"]]} />
+          </div>}
+          {!job && <Choice label="Level" name="difficulty" value={form.difficulty} onChange={change} options={[["Beginner"], ["Intermediate"], ["Advanced"]]} />}
           <Choice label="Length" name="count" value={form.count} onChange={change} options={[["3", "3 questions"], ["5", "5 questions"]]} />
-          <Choice label="Focus" name="practiceMode" value={form.practiceMode} onChange={change} options={[["standard", "Balanced"], ["weak-area", "Weakest skill"]]} />
+          {!job && <Choice label="Focus" name="practiceMode" value={form.practiceMode} onChange={change} options={[["standard", "Balanced"], ["weak-area", "Weakest skill"]]} />}
         </div>
 
         <fieldset className="sheet grid gap-5">
@@ -71,20 +77,17 @@ export default function InterviewSetup({ onReady }) {
         </fieldset>
       </div>
 
-      <details className="sheet group">
-        <summary className="font-semibold">Job details and resume (optional)</summary>
+      {!job && <details className="sheet group">
+        <summary className="font-semibold">Job details (optional)</summary>
         <div className="mt-6 grid gap-6">
           <div className="grid gap-6 sm:grid-cols-3">
             <label className="field">Experience<select className="input" name="experienceLevel" value={form.experienceLevel} onChange={change}><option value="">Any</option><option>Fresher</option><option>1 to 3 years</option><option>3 to 5 years</option><option>More than 5 years</option></select></label>
             <label className="field">Tech stack<input className="input" name="techStack" value={form.techStack} onChange={change} maxLength={200} placeholder="React, Node.js" /></label>
             <label className="field">Company<input className="input" name="company" value={form.company} onChange={change} maxLength={80} /></label>
           </div>
-          <div className="grid gap-6 lg:grid-cols-2">
             <label className="field">Job description<textarea className="input" rows={6} name="jobDescription" value={form.jobDescription} onChange={change} maxLength={6000} /></label>
-            <label className="field">Resume text<textarea className="input" rows={6} name="resumeText" value={form.resumeText} onChange={change} maxLength={8000} /></label>
-          </div>
         </div>
-      </details>
+      </details>}
 
       {error && <Problem message={error} />}
       <div className="flex flex-wrap items-center gap-5">

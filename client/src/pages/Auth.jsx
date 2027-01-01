@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import VoiceLine from "../components/VoiceLine";
+import { InterviewScene } from "../components/Chair";
 import { Logo, Problem, Spinner, ThemeToggle, WakingUp } from "../components/ui";
 import { errorMessage, getUser, login, register, saveSession } from "../lib/api";
 import { useDemo, useSlow } from "../lib/hooks";
@@ -35,13 +35,12 @@ export default function Auth({ mode }) {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[1fr_1.1fr]">
-      <aside className="hidden flex-col justify-between bg-stage p-10 text-white lg:flex">
-        <Logo />
-        <div className="grid gap-8"><VoiceLine className="h-28 text-voice" /><p className="max-w-md text-3xl leading-tight font-bold tracking-tight">Practise with an interviewer that listens.</p></div>
-        <p className="text-stage-soft">Voice interviews, follow up questions and a detailed report.</p>
+      <aside className="hidden flex-col justify-between overflow-hidden bg-[#1b4dff] p-10 pb-0 text-white lg:flex">
+        <p className="display max-w-md text-6xl">Sit the interview before the interview.</p>
+        <InterviewScene className="w-full" />
       </aside>
       <div className="px-4 pb-16 sm:px-10">
-      <header className="flex min-h-20 items-center justify-between lg:justify-end"><span className="lg:hidden"><Logo /></span><ThemeToggle /></header>
+      <header className="flex min-h-20 items-center justify-between "><Logo /><ThemeToggle /></header>
       <main className="mx-auto grid max-w-md gap-7 pt-6 sm:pt-12">
         <h1>{signup ? "Create your account" : "Sign in"}</h1>
         {params.get("expired") && !error && <p className="rounded-lg bg-tint px-4 py-3">Your session ended. Sign in again to continue.</p>}

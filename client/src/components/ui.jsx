@@ -3,10 +3,16 @@ import { Loader2, Moon, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSlow } from "../lib/hooks";
 
-export function Logo({ to = "/" }) {
+/** The wordmark. Set onBrand where the background is already the brand colour. */
+export function Logo({ to = "/", onBrand = false }) {
   return (
     <Link to={to} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight">
-      <img src="/favicon.svg" alt="" width="30" height="30" /> PrepWise
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill={onBrand ? "#ffffff" : "#1b4dff"} />
+        <path d="M21 14v21h23" fill="none" stroke={onBrand ? "#1b4dff" : "#ffffff"} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M21 41v10M43 41v10" stroke={onBrand ? "#16171d" : "#ffdf7e"} strokeWidth="6" strokeLinecap="round" />
+      </svg>
+      PrepWise
     </Link>
   );
 }

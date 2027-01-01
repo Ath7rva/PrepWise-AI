@@ -31,7 +31,7 @@ export default function FocusCamera({ count, onLeave }) {
   return (
     <div className="flex items-center gap-4 rounded-xl border border-stage-line bg-stage-raised p-3 text-sm text-stage-soft">
       {error ? <p>{error}</p> : <video ref={video} autoPlay muted playsInline className="h-20 w-28 -scale-x-100 rounded-lg bg-stage object-cover" aria-label="Your camera" />}
-      <p><b className="block text-white">Proctored mode</b>Tab switches: {count}</p>
+      <p><b className="block text-ink">Proctored mode</b>Tab switches: {count}</p>
     </div>
   );
 }

@@ -1,44 +1,58 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens. "stage" is the interview room, which is dark in both themes. */
+/* Design tokens. "stage" is the interview room. */
 :root {
-  --c-desk: #f3f6f5;
+  --c-desk: #ffffff;
   --c-sheet: #ffffff;
-  --c-ink: #10201d;
-  --c-soft: #546660;
-  --c-line: #dae3e0;
-  --c-tint: #e2f0ec;
-  --c-brand: #0b5d52;
-  --c-pen: #b83a2d;
-  --c-warn: #96610f;
-  --c-pass: #14734a;
-  --c-action: #0b5d52;
+  --c-mist: #f3f5f9;
+  --c-ink: #16171d;
+  --c-soft: #5a5e6e;
+  --c-line: #e1e4ec;
+  --c-tint: #e5ecff;
+  --c-brand: #1b4dff;
+  --c-butter: #ffdf7e;
+  --c-blush: #ffcfc2;
+  --c-pen: #bd321f;
+  --c-warn: #935700;
+  --c-pass: #15734a;
+  --c-action: #1b4dff;
   --c-on-action: #ffffff;
-  --c-stage: #0a201c;
-  --c-stage-raised: #12302b;
-  --c-stage-line: #24473f;
-  --c-stage-soft: #9dbbb3;
-  --c-voice: #63d6bb;
+  --c-stage: #e8eeff;
+  --c-stage-raised: #ffffff;
+  --c-stage-line: #c6d4ff;
+  --c-stage-soft: #4a5680;
+  --c-voice: #1b4dff;
 }
 .dark {
-  --c-desk: #0c1614;
-  --c-sheet: #13211e;
-  --c-ink: #e8f1ee;
-  --c-soft: #9db0aa;
-  --c-line: #263935;
-  --c-tint: #173630;
-  --c-brand: #63d6bb;
-  --c-pen: #ff9384;
-  --c-warn: #edbb62;
-  --c-pass: #6fd6a2;
-  --c-action: #63d6bb;
-  --c-on-action: #06241e;
+  --c-desk: #111218;
+  --c-sheet: #181a22;
+  --c-mist: #1b1e27;
+  --c-ink: #ecedf3;
+  --c-soft: #a5a9b9;
+  --c-line: #2d303d;
+  --c-tint: #1d2b5c;
+  --c-brand: #93acff;
+  --c-butter: #ffdf7e;
+  --c-blush: #ffcfc2;
+  --c-pen: #ff9585;
+  --c-warn: #f0bd68;
+  --c-pass: #74d6a5;
+  --c-action: #93acff;
+  --c-on-action: #0e1533;
+  --c-stage: #151b33;
+  --c-stage-raised: #1e2646;
+  --c-stage-line: #36437a;
+  --c-stage-soft: #aeb9e0;
+  --c-voice: #93acff;
 }
 
 @theme inline {
   --color-desk: var(--c-desk);
   --color-sheet: var(--c-sheet);
+  --color-mist: var(--c-mist);
+  --color-butter: var(--c-butter);
+  --color-blush: var(--c-blush);
   --color-ink: var(--c-ink);
   --color-soft: var(--c-soft);
   --color-line: var(--c-line);
@@ -54,14 +68,15 @@
   --color-stage-line: var(--c-stage-line);
   --color-stage-soft: var(--c-stage-soft);
   --color-voice: var(--c-voice);
-  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   body { @apply bg-desk font-sans text-ink antialiased; font-size: 1rem; line-height: 1.55; }
-  h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-  h1 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
-  h2 { font-size: 1.15rem; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; font-stretch: 88%; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); }
+  h2 { font-size: 1.3rem; }
   h3 { font-size: 1rem; letter-spacing: -0.01em; }
   p, li { text-wrap: pretty; }
   button:not(:disabled), summary { cursor: pointer; }
@@ -71,10 +86,13 @@
 @layer components {
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-5 py-2.5 font-semibold text-on-action transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-plain { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-sheet px-4 py-2 font-semibold hover:border-soft disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-stage { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-stage-line bg-stage-raised px-4 py-2 font-semibold text-white hover:border-stage-soft disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-voice { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-voice px-5 py-2.5 font-semibold text-stage hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-stage { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-stage-line bg-stage-raised px-4 py-2 font-semibold text-ink hover:border-stage-soft disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-voice { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-voice px-5 py-2.5 font-semibold text-on-action hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
   .text-link { @apply font-semibold underline decoration-1 underline-offset-4 hover:decoration-2; }
-  .sheet { @apply rounded-xl border border-line bg-sheet p-5 sm:p-7; }
+  .sheet { @apply rounded-xl bg-mist p-5 sm:p-7; }
+  .rows { @apply divide-y divide-line border-y border-line; }
+  .tag { @apply inline-flex items-center rounded-md bg-mist px-2 py-0.5 text-sm font-medium text-soft; }
+  .display { font-stretch: 78%; font-weight: 700; line-height: 0.98; letter-spacing: -0.02em; }
   .field { @apply grid content-start gap-1.5 font-semibold; }
   .field > small { @apply font-normal text-soft; }
   .input { @apply min-h-11 w-full rounded-lg border border-soft/50 bg-sheet px-3.5 py-2.5 font-normal text-ink placeholder:text-soft/70 focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand; }

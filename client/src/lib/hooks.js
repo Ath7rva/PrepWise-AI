@@ -3,23 +3,23 @@ import { useNavigate } from "react-router-dom";
 import { errorMessage, saveSession, startDemo } from "./api";
 
 /** Load data once, and again on retry(). */
-export function useLoad(load) {
+export function useLoad(load, argument) {
   const [state, setState] = useState({ data: null, error: "" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let current = true;
-    load().then(
+    load(argument).then(
       (data) => current && setState({ data, error: "" }),
       (error) => current && setState({ data: null, error: errorMessage(error) })
     );
     return () => {
       current = false;
     };
-  }, [load, attempt]);
+  }, [load, argument, attempt]);
 
   const retry = useCallback(() => {
-    setState({ data: null, error: "" });
+    setState(({ data }) => ({ data, error: "" })); // keep showing what is there while it reloads
     setAttempt((value) => value + 1);
   }, []);
   return { ...state, retry };

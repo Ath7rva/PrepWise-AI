@@ -1,0 +1,73 @@
+/** Practice questions by topic: [level, question]. */
+const library = {
+  Behavioural: [
+    ["Easy", "Walk me through your background and what you are looking for next."],
+    ["Easy", "Why do you want to work in this role?"],
+    ["Medium", "Tell me about a time you disagreed with a teammate. What happened?"],
+    ["Medium", "Describe a deadline you were at risk of missing and what you did about it."],
+    ["Medium", "Tell me about something you built that you are proud of."],
+    ["Medium", "Tell me about a mistake you made at work or in a project and how you handled it."],
+    ["Medium", "Describe a time you had to learn something quickly to finish a task."],
+    ["Hard", "Tell me about a time you had to push back on a request from someone senior."],
+    ["Hard", "Describe a decision you made with incomplete information."],
+  ],
+  JavaScript: [
+    ["Easy", "What is the difference between let, const and var?"],
+    ["Easy", "When would you use map instead of forEach?"],
+    ["Medium", "What is a closure, and where have you used one?"],
+    ["Medium", "How does the event loop decide what runs next?"],
+    ["Medium", "How does the value of this get decided in a function call?"],
+    ["Medium", "What is the difference between Promise.all and Promise.allSettled?"],
+    ["Hard", "How would you find and fix a memory leak in a web page?"],
+    ["Hard", "How does prototypal inheritance work in JavaScript?"],
+  ],
+  React: [
+    ["Easy", "Why does React need a key on list items?"],
+    ["Easy", "What is the difference between a controlled and an uncontrolled input?"],
+    ["Medium", "When does a React component render again?"],
+    ["Medium", "What problems can a missing dependency in useEffect cause?"],
+    ["Medium", "How do you decide where a piece of state should live?"],
+    ["Medium", "When does memoising a component help, and when is it a waste?"],
+    ["Hard", "How would you make a list with ten thousand rows scroll smoothly?"],
+    ["Hard", "How would you design a form with many steps that survives a page refresh?"],
+  ],
+  Backend: [
+    ["Easy", "What is the difference between PUT and PATCH?"],
+    ["Easy", "Which status code would you return for invalid input, and why?"],
+    ["Medium", "How does middleware work in Express?"],
+    ["Medium", "How would you stop a payment request from being processed twice?"],
+    ["Medium", "How would you store passwords safely?"],
+    ["Medium", "What happens between typing a web address and seeing the page?"],
+    ["Hard", "An endpoint became slow after a release. How do you find the cause?"],
+    ["Hard", "How would you revoke a signed token before it expires?"],
+  ],
+  Databases: [
+    ["Easy", "What is the difference between an inner join and a left join?"],
+    ["Easy", "What is a primary key, and how does it differ from a unique key?"],
+    ["Medium", "How does an index make a query faster, and what does it cost?"],
+    ["Medium", "What does a transaction guarantee?"],
+    ["Medium", "When would you duplicate data on purpose in a database?"],
+    ["Hard", "How would you change a large production table without downtime?"],
+    ["Hard", "Two users buy the last item at the same moment. How do you prevent overselling?"],
+  ],
+  Python: [
+    ["Easy", "What is the difference between a list and a tuple?"],
+    ["Easy", "What does a virtual environment solve?"],
+    ["Medium", "What happens when you use a list as a default argument?"],
+    ["Medium", "When would you use a generator instead of a list?"],
+    ["Medium", "How do decorators work?"],
+    ["Hard", "When do threads help in Python, and when do they not?"],
+    ["Hard", "How would you process a file that is larger than the available memory?"],
+  ],
+  "System design": [
+    ["Medium", "How would you design a link shortener?"],
+    ["Medium", "Where would you add caching in a product page, and how would you keep it fresh?"],
+    ["Medium", "How would you send a million notifications without overloading your servers?"],
+    ["Hard", "How would you design a chat that shows messages in the right order?"],
+    ["Hard", "How would you design search suggestions that appear while typing?"],
+    ["Hard", "How would you keep a service running when a third party it depends on fails?"],
+  ],
+};
+
+export const topics = Object.keys(library);
+export const questions = topics.flatMap((topic) => library[topic].map(([level, question]) => ({ topic, level, question })));

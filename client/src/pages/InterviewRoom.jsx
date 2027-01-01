@@ -130,14 +130,14 @@ export default function InterviewRoom({ run, setRun, onSaved }) {
   const status = { listening: "Listening to your answer", speaking: stage === "thinking" ? "Preparing a follow up" : "Interviewer is speaking", idle: "Waiting for your answer" }[mode];
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-stage text-white">
+    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-stage text-ink">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-stage-line px-4 py-3 sm:px-8">
         <img src="/favicon.svg" alt="" width="28" height="28" />
-        <p className="mr-auto"><b>{run.setup.role}</b> <span className="text-stage-soft max-sm:hidden">{run.setup.difficulty}{run.targetedSkill && `, focus on ${run.targetedSkill.toLowerCase()}`}</span></p>
+        <p className="mr-auto"><b>{run.setup.role}{run.roundTitle && `, ${run.roundTitle.toLowerCase()} round`}</b> <span className="text-stage-soft max-sm:hidden">{run.setup.difficulty}{run.targetedSkill && `, focus on ${run.targetedSkill.toLowerCase()}`}</span></p>
         <p className="font-semibold"><span className="sr-only">Time so far </span>{clock(seconds)}</p>
         {leaving ? (
           <span className="flex items-center gap-4 text-sm">Discard this interview? <button type="button" className="text-link" onClick={() => setRun(null)}>Discard</button><button type="button" className="text-link" onClick={() => setLeaving(false)}>Cancel</button></span>
-        ) : <button type="button" className="text-sm font-semibold text-stage-soft hover:text-white" onClick={() => setLeaving(true)}>Exit</button>}
+        ) : <button type="button" className="text-sm font-semibold text-stage-soft hover:text-ink" onClick={() => setLeaving(true)}>Exit</button>}
       </header>
 
       <main className="mx-auto grid w-full max-w-7xl flex-1 gap-8 px-4 py-6 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:py-10">
@@ -192,7 +192,7 @@ const Live = ({ label, value, quiet }) => (
 
 function Evaluating({ answers }) {
   return (
-    <div role="status" className="fixed inset-0 z-50 grid place-content-center justify-items-center gap-6 bg-stage px-6 text-center text-white">
+    <div role="status" className="fixed inset-0 z-50 grid place-content-center justify-items-center gap-6 bg-stage px-6 text-center text-ink">
       <VoiceLine mode="speaking" className="h-24 max-w-md text-voice" />
       <h1>Evaluating your answers</h1>
       <p className="max-w-md text-stage-soft">Scoring {answers} {answers === 1 ? "answer" : "answers"} for accuracy, structure and delivery. This can take up to 30 seconds.</p>

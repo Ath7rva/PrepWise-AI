@@ -40,8 +40,8 @@ export function SkillRadar({ skills, onStage = false }) {
         const side = index % 2 === 1;
         return (
           <text key={label} x={x} y={y} textAnchor={anchor} fontSize="13" className={onStage ? "fill-stage-soft" : "fill-soft"}>
-            {side ? <><tspan x={x}>{label.split(" ")[0]}</tspan>{label.includes(" ") && <tspan x={x} dy="15">{label.split(" ")[1]}</tspan>}<tspan x={x} dy="17" fontWeight="700" className={onStage ? "fill-white" : "fill-ink"}>{value}</tspan></>
-              : <>{label} <tspan fontWeight="700" className={onStage ? "fill-white" : "fill-ink"}>{value}</tspan></>}
+            {side ? <><tspan x={x}>{label.split(" ")[0]}</tspan>{label.includes(" ") && <tspan x={x} dy="15">{label.split(" ")[1]}</tspan>}<tspan x={x} dy="17" fontWeight="700" className={onStage ? "fill-ink" : "fill-ink"}>{value}</tspan></>
+              : <>{label} <tspan fontWeight="700" className={onStage ? "fill-ink" : "fill-ink"}>{value}</tspan></>}
           </text>
         );
       })}

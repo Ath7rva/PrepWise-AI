@@ -6,16 +6,15 @@ AI Interview Platform: a mock interview preparation system that generates role s
 
 ## Features
 
-* Role based question generation by level, tech stack, job description and resume
+* Job plans: paste a job description to get the likely interview rounds, the skills compared with your resume, and a readiness score
+* Interview rounds: screening, technical, behavioural and system design, each with its own questions
 * Interview room with a speaking interviewer, voice answers, live pace and filler word tracking
 * Follow up questions based on the candidate's answer
-* Voice and text answers, with drafts saved during the interview
-* AI evaluation with a score, strengths, gaps, improvements and a model answer for each question
-* Answer analysis: length, filler words, sentence length and use of examples
-* Dashboard with score trend and a four skill breakdown
-* Targeted practice for the weakest skill
+* Coding round: JavaScript and Python with tests that run in the browser, and an AI code review
+* Question library with feedback on single answers, and a retry list for weak interview answers
+* Reports with scores, delivery analysis, model answers, PDF export and public share links
+* Resume upload as PDF, read in the browser
 * Optional proctored mode with a local camera preview and tab switch tracking
-* PDF report export
 * Email accounts and a demo workspace with optional sample data
 * Light and dark themes
 
@@ -23,7 +22,8 @@ AI Interview Platform: a mock interview preparation system that generates role s
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React, Vite, Tailwind CSS, Recharts, Axios |
+| Frontend | React, Vite, Tailwind CSS, CodeMirror, Axios |
+| Code execution | Web Workers, Pyodide |
 | Backend | Node.js, Express, JSON Web Tokens, Zod |
 | Answer analysis | Python |
 | Database | MongoDB with Mongoose |
@@ -44,12 +44,13 @@ The API requests the evaluation and the analysis in parallel. Model output is va
 ## Project structure
 
 ```
-client/src/pages        Home, Auth, Dashboard, Interview, Reports
+client/src/pages        Home, Dashboard, Jobs, Interview, Practice, Coding, Reports
+client/src/data         Question library and coding problems with tests
 client/src/lib          API client, hooks, PDF export
 client/api/analyze.py   Python answer analysis service
 server/controllers      Request handling for accounts, interviews and reports
 server/services         Language model, analysis, scoring and demo workspace
-server/models           User and Session schemas
+server/models           User, Job, Session, Attempt and Submission schemas
 ```
 
 ## API
@@ -63,6 +64,15 @@ server/models           User and Session schemas
 | POST | `/api/interviews/speech` | Speak a question |
 | POST | `/api/interviews/follow-up` | Ask a follow up about an answer |
 | POST | `/api/interviews` | Evaluate answers and create a report |
+| GET | `/api/home` | Dashboard data |
+| GET, POST | `/api/jobs` | List jobs or create a plan from a job description |
+| GET, PATCH, DELETE | `/api/jobs/:id` | Read, update or delete a job |
+| GET | `/api/practice` | Practice progress and retry list |
+| POST | `/api/practice/attempts` | Get feedback on one answer |
+| POST | `/api/practice/submissions` | Review a coding solution |
+| POST, DELETE | `/api/sessions/:id/share` | Create or remove a public link |
+| GET | `/api/shared/:shareId` | Read a shared report |
+| GET, PUT | `/api/auth/resume` | Read or save the resume text |
 | GET | `/api/sessions` | List reports |
 | GET | `/api/sessions/summary` | Dashboard statistics |
 | GET | `/api/sessions/:id` | Read one report |
