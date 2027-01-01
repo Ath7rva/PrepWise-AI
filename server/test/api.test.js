@@ -186,6 +186,19 @@ test("a job becomes interview rounds, and readiness follows the best score of ea
   await request(app).delete(`/api/jobs/${body.job._id}`).set(as(stranger)).expect(404);
 });
 
+test("a plan has one round of each kind and never counts a guess as covered", async () => {
+  const token = await openDemo();
+  modelSays({
+    ...jobPlan,
+    skills: [{ name: "Docker", status: "strong", note: "You have likely used it." }, { name: "Node.js", status: "strong", note: "Used in an API." }, { name: "SQL", status: "missing", note: "Not mentioned." }],
+    rounds: [{ type: "technical", focus: "APIs." }, { type: "technical", title: "Coding test", focus: "Queries." }],
+  });
+  const { body } = await request(app).post("/api/jobs").set(as(token)).send(jobPost).expect(201);
+  assert.deepEqual(body.job.rounds.map((round) => [round.title, round.focus.length > 0]), [["Technical", true], ["Team fit", true]]);
+  assert.equal(body.job.rounds[0].focus, "APIs.");
+  assert.deepEqual(body.job.skills.map((skill) => skill.status), ["partial", "strong", "missing"]);
+});
+
 test("practice keeps the best score, lists weak interview answers and drops them once improved", async () => {
   const token = await openDemo();
   modelSays(evaluation(30), { score: 50, feedback: "Too thin.", betterAnswer: "A fuller answer here." }, { score: 75, feedback: "Much better.", betterAnswer: "A fuller answer here." });

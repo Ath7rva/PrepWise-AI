@@ -11,19 +11,22 @@ export default function Practice() {
   const [topic, setTopic] = useState("");
   const [selected, setSelected] = useState("");
   const [stale, setStale] = useState(false);
+  const [fresh, setFresh] = useState({});
   if (error) return <Problem message={error} onRetry={retry} />;
   if (!data) return <Loading label="Loading questions" />;
 
   const current = topic || (data.retry.length ? "Retry" : topics[0]);
-  const rows = current === "Retry" ? data.retry.map((item) => ({ ...item, detail: `${item.role} interview` })) : questions.filter((item) => item.topic === current).map((item) => ({ ...item, detail: item.level, score: data.best[item.question] }));
+  const best = { ...data.best };
+  for (const [question, score] of Object.entries(fresh)) best[question] = Math.max(score, best[question] ?? 0);
+  const rows = current === "Retry" ? data.retry.map((item) => ({ ...item, detail: `${item.role} interview` })) : questions.filter((item) => item.topic === current).map((item) => ({ ...item, detail: item.level, score: best[item.question] }));
   const open = rows.some((row) => row.question === selected) ? selected : "";
-  // Reload scores when a question is closed, so its feedback stays on screen until then.
+  // The retry list reloads when a question is closed, so its feedback stays on screen until then.
   const select = (question) => {
     setSelected(question);
     if (stale) retry();
     setStale(false);
   };
-  const practised = questions.filter((item) => data.best[item.question] !== undefined).length;
+  const practised = questions.filter((item) => best[item.question] !== undefined).length;
 
   return (
     <>
@@ -41,7 +44,7 @@ export default function Practice() {
               <span><span className="text-lg font-medium">{row.question}</span><span className="block text-sm text-soft">{row.detail}</span></span>
               {row.score === undefined ? <span className="text-sm text-soft">Not tried</span> : <b className={`display text-3xl ${scoreColor(row.score)}`}>{row.score}</b>}
             </button>
-            {open === row.question && <Drill question={row.question} onDone={() => setStale(true)} />}
+            {open === row.question && <Drill question={row.question} onDone={(score) => { setFresh((scores) => ({ ...scores, [row.question]: Math.max(score, scores[row.question] ?? 0) })); setStale(true); }} />}
           </li>
         ))}
       </ul>
@@ -64,7 +67,7 @@ function Drill({ question, onDone }) {
     try {
       const { attempt } = await sendAttempt({ question, answer });
       setResult(attempt);
-      onDone();
+      onDone(attempt.score);
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
