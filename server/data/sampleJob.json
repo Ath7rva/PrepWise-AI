@@ -1,0 +1,34 @@
+{
+  "job": {
+    "role": "Full Stack Developer",
+    "company": "Harbour Labs",
+    "level": "Intermediate",
+    "summary": "This team wants someone who can own a feature from the interface to the database. Expect questions about API design and about how you work with others.",
+    "coding": true,
+    "usedResume": true,
+    "description": "Harbour Labs builds booking software for small ferry operators. We are looking for a Full Stack Developer to build new customer features in React and Node.js, design REST APIs, work with MongoDB, write automated tests and take part in code reviews. You will work in a team of six and talk to customers every month.",
+    "skills": [
+      { "name": "React", "status": "strong", "note": "Used in two projects with shared state and routing." },
+      { "name": "Node.js", "status": "strong", "note": "Built and deployed an Express API." },
+      { "name": "REST API design", "status": "partial", "note": "Endpoints are listed, but not the decisions behind them." },
+      { "name": "MongoDB", "status": "partial", "note": "Listed as a skill without a concrete example." },
+      { "name": "Automated testing", "status": "missing", "note": "No tests are mentioned in any project." },
+      { "name": "Code reviews", "status": "missing", "note": "Team practices are not described." }
+    ],
+    "rounds": [
+      { "key": "1-screening", "type": "screening", "title": "Screening", "focus": "Your background, your interest in booking software and a light check of React and Node.js." },
+      { "key": "2-technical", "type": "technical", "title": "Technical", "focus": "State management in React, REST API design, authentication and MongoDB." },
+      { "key": "3-behavioural", "type": "behavioural", "title": "Team fit", "focus": "Owning a feature, giving and taking code reviews and talking to customers." }
+    ]
+  },
+  "daysUntilInterview": 12,
+  "attempts": [
+    { "daysAgo": 8, "question": "Why does React need a key on list items?", "answer": "Keys tell React which item is which between renders, so it can move elements instead of rebuilding them. Using the index breaks when the order changes.", "score": 82, "feedback": "Accurate, and you named the most common mistake.", "strengths": ["Explains identity between renders"], "gaps": ["No example of what breaks"], "betterAnswer": "A key gives each list item a stable identity, so React can match old and new elements. If you use the index and insert a row at the top, every row after it looks changed, and inputs can keep the wrong text. A database id is usually the right key." },
+    { "daysAgo": 6, "question": "What does a transaction guarantee?", "answer": "That all the queries inside run together or none of them do.", "score": 58, "feedback": "You covered atomicity, but a transaction promises more than that.", "strengths": ["Correct on all or nothing"], "gaps": ["Isolation and durability are missing"], "betterAnswer": "A transaction is atomic, so either every change is saved or none is. It keeps the data consistent with its rules, isolates concurrent work so that two transactions do not see each other half finished, and makes committed changes survive a crash." },
+    { "daysAgo": 3, "question": "Tell me about something you built that you are proud of.", "answer": "I built the booking page for our college event app. I designed the form, wrote the API and about 300 students used it on the first day.", "score": 76, "feedback": "Concrete, with a clear result. Add one difficult decision you made.", "strengths": ["Specific result", "Clear ownership"], "gaps": ["No challenge described"], "betterAnswer": "Start with what the project was and who used it. Name your own part, then the hardest problem and how you solved it. Finish with the result and what you would do differently." }
+  ],
+  "submissions": [
+    { "daysAgo": 7, "problem": "first-unique", "language": "javascript", "code": "function firstUnique(text) {\n  const counts = {};\n  for (const letter of text) counts[letter] = (counts[letter] || 0) + 1;\n  return [...text].findIndex((letter) => counts[letter] === 1);\n}", "passed": 6, "total": 6, "score": 92, "summary": "Correct and easy to read. Counting first keeps it to two passes.", "time": "O(n)", "space": "O(k)", "strengths": ["Linear time", "Clear names"], "improvements": ["A Map avoids clashes with object properties"], "followUp": "How would this change if the text arrived as a stream?" },
+    { "daysAgo": 2, "problem": "merge-bookings", "language": "javascript", "code": "function mergeBookings(bookings) {\n  const merged = [];\n  for (const [start, end] of bookings) {\n    const last = merged[merged.length - 1];\n    if (last && start <= last[1]) last[1] = Math.max(last[1], end);\n    else merged.push([start, end]);\n  }\n  return merged;\n}", "passed": 3, "total": 5, "score": 36, "summary": "The merging step is right, but the bookings are never sorted, so unordered input fails.", "time": "O(n)", "space": "O(n)", "strengths": ["Correct overlap check"], "improvements": ["Sort by start time first"], "followUp": "What is the cost of sorting, and can you avoid it?" }
+  ]
+}

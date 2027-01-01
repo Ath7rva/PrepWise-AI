@@ -13,7 +13,7 @@ const protect = async (req, res, next) => {
     return res.status(401).json({ message: "Your session has expired. Please sign in again." });
   }
 
-  const user = await User.findById(id).select("name email isDemo expiresAt");
+  const user = await User.findById(id).select("name email resume isDemo expiresAt");
   if (!user) return res.status(401).json({ message: "This account no longer exists." });
   req.user = user;
   next();

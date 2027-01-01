@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Session = require("../models/Session");
 const { loadSamples, removeSamples } = require("../services/demo");
@@ -12,7 +13,7 @@ const list = async (req, res) => {
   const sessions = await Session.find({ user: req.user._id })
     .sort({ createdAt: -1 })
     .limit(100)
-    .select("role difficulty score createdAt durationSeconds isSample questions.question")
+    .select("role difficulty score createdAt durationSeconds isSample company roundTitle questions.question")
     .lean();
   res.json({
     sessions: sessions.map(({ questions, ...session }) => ({ ...session, questionCount: questions?.length || 0 })),
@@ -50,6 +51,22 @@ const summary = async (req, res) => {
   });
 };
 
+/** Create or remove the public link of a report. */
+const share = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+  const session = await Session.findOne({ _id: req.params.id, user: req.user._id });
+  if (!session) return notFound(res);
+  session.shareId = req.method === "DELETE" ? undefined : session.shareId || crypto.randomBytes(12).toString("base64url");
+  await session.save();
+  res.json({ shareId: session.shareId || null });
+};
+
+const readShared = async (req, res) => {
+  const session = await Session.findOne({ shareId: String(req.params.shareId) }).select(`${PRIVATE} -user -job -shareId`).lean();
+  if (!session) return res.status(404).json({ message: "This report is not shared any more." });
+  res.json({ session });
+};
+
 const addSamples = async (req, res) => {
   if (!req.user.isDemo) return res.status(403).json({ message: "Sample reports are only available in the demo." });
   await loadSamples(req.user);
@@ -61,4 +78,4 @@ const clearSamples = async (req, res) => {
   res.status(204).end();
 };
 
-module.exports = { addSamples, clearSamples, list, read, remove, summary };
+module.exports = { addSamples, clearSamples, list, read, readShared, remove, share, summary };

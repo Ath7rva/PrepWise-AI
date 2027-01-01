@@ -34,6 +34,10 @@ const answerSchema = new mongoose.Schema(
 const sessionSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    job: { type: mongoose.Schema.Types.ObjectId, ref: "Job" },
+    round: text,
+    roundTitle: text,
+    shareId: { type: String, index: { unique: true, sparse: true } },
     role: { type: String, required: true },
     difficulty: { type: String, default: "Intermediate" },
     experienceLevel: text,

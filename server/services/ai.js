@@ -10,6 +10,9 @@ const DEEPSEEK = "deepseek/deepseek-chat";
 const MODELS = {
   questions: [LLAMA, DEEPSEEK],
   followUp: [DEEPSEEK, LLAMA],
+  plan: [DEEPSEEK, LLAMA],
+  feedback: [DEEPSEEK, LLAMA],
+  review: [DEEPSEEK, LLAMA],
   evaluation: [DEEPSEEK, LLAMA],
 };
 

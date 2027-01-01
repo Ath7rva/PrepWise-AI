@@ -2,7 +2,10 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { z } = require("zod");
 const User = require("../models/User");
+const Attempt = require("../models/Attempt");
+const Job = require("../models/Job");
 const Session = require("../models/Session");
+const Submission = require("../models/Submission");
 const { createDemoUser } = require("../services/demo");
 
 const email = z.string("Enter your email.").trim().toLowerCase().pipe(z.email("Enter a valid email address."));
@@ -15,6 +18,15 @@ const registerSchema = z.object({
 });
 
 const loginSchema = z.object({ email, password: z.string("Enter your password.").min(1, "Enter your password.") });
+
+const resumeSchema = z.object({ name: z.string().trim().max(120).default("Resume"), text: z.string().trim().max(12000, "That resume is too long. Keep it under 12000 characters.") });
+
+const saveResume = async (req, res) => {
+  await User.updateOne({ _id: req.user._id }, { resume: req.body.text ? req.body : { name: "", text: "" } });
+  res.status(204).end();
+};
+
+const readResume = (req, res) => res.json({ resume: { name: req.user.resume?.name || "", text: req.user.resume?.text || "" } });
 
 const publicUser = (user) => ({ id: user._id, name: user.name, email: user.isDemo ? "" : user.email, isDemo: Boolean(user.isDemo) });
 
@@ -47,9 +59,9 @@ const demo = async (req, res) => reply(res, 201, await createDemoUser());
 const me = (req, res) => res.json({ user: publicUser(req.user) });
 
 const deleteAccount = async (req, res) => {
-  await Session.deleteMany({ user: req.user._id });
+  await Promise.all([Attempt, Job, Session, Submission].map((model) => model.deleteMany({ user: req.user._id })));
   await User.deleteOne({ _id: req.user._id });
   res.status(204).end();
 };
 
-module.exports = { register, login, demo, me, deleteAccount, registerSchema, loginSchema };
+module.exports = { readResume, resumeSchema, saveResume, register, login, demo, me, deleteAccount, registerSchema, loginSchema };
